@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  lean-and-zero-float:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build Lean 4.36.0 pure-Init library (--wfail)
+        working-directory: lean
+        run: |
+          lake build --wfail
+
+      - name: Audit axioms (0 sorry, 0 Classical.choice, 0 native_decide)
+        working-directory: lean
+        run: |
+          lake env lean AuditAxioms.lean | tee axioms.log
+          ! grep -E "sorryAx|Classical\.choice|Lean\.ofReduceBool|Lean\.trustCompiler" axioms.log
+
+      - name: Set up Python and SymPy
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run AST=(0,0,0) zero-float SymPy matrix certification
+        run: |
+          pip install --quiet sympy
+          python3 scripts/verify_zero_float.py

@@ -1,0 +1,1189 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Herm}{Herm}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\Id}{I}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\langle#2|}
+\newcommand{\CSLD}{C_{\mathrm{SLD}}}
+\newcommand{\CH}{C_{\mathrm{H}}}
+\newcommand{\CNH}{C_{\mathrm{NH}}}
+\newcommand{\CMI}{C_{\mathrm{MI}}}
+\newcommand{\JSLD}{J_{\mathrm{SLD}}}
+
+\title{\textbf{Sharp Collective Enhancement, Universal Single-Copy Bounds, and Exact All-Regime Nagaoka--Hayashi Separation in Quantum Metrology}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Collective (entangling) measurements across multiple copies of a quantum state can strictly outperform single-copy (separable) measurements in multiparameter quantum estimation, as quantified by the ratios among the Holevo Cram\'er--Rao bound $\CH$, the Nagaoka--Hayashi SDP relaxation $\CNH$, and the single-copy measurement-incompatibility bound $\CMI$.
+Motivated by the collective-enhancement conjectures and numerical observations of Das et al.\ (\textit{Quantum} \textbf{9}, 1867, 2025), we establish four main results across all finite Hilbert-space dimensions $d \ge 2$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt,topsep=3pt]
+\item \textbf{Sharp $(d+1)$ Unweighted Ceiling for All Full-Rank States (Theorem~\ref{thm:conj1}).}
+For every $d \ge 2$ and every full-rank state $\rho > 0$ in full orthonormal-basis tomography with $W = \Id_{d^2-1}$, combining the classical $2$-design tomography MSE with an exact Lagrange spectral stability identity proves $\CNH(\rho)/\CH(\rho) \le \CMI(\rho)/\CH(\rho) \le d+1$ unconditionally (requiring no SIC-POVM existence), with $\CNH(\rho)/\CH(\rho) = d+1$ (or $\CMI(\rho)/\CH(\rho) = d+1$) if and only if $\rho = \Id_d/d$.
+\item \textbf{Universal $(2d-1)$ Single-Copy Loewner Hierarchy (Theorem~\ref{thm:universal}).}
+Constructing an explicit $d(2d-1)$-outcome eigenbasis-plus-pairwise-coherence POVM $M_{\mathrm{EP}}(\rho)$, we prove $F(M_{\mathrm{EP}}(\rho)) \succeq \frac{1}{2d-1}\JSLD(\rho)$ for every smooth $p$-parameter model and full-rank $\rho > 0$. This yields $\CNH/\CSLD \le \CMI/\CSLD \le \min(p, 2d-1)$ for all $W \succ 0$, improving the quadratic-in-$d$ ceiling $p \le d^2-1$ to a sharp linear-in-$d$ ceiling $2d-1$ for every $d \ge 2$.
+\item \textbf{Two-Block Saturation and $\Theta(d)$ Refutation of Weighted $\rho_m$-Dominance (Theorem~\ref{thm:twoblock}).}
+On a $U(d_1)\times SU(d_2)$-covariant two-block model ($d = d_1+d_2$, $d_1 \ge 1$, $d_2 \ge 2$), a finite-spectrum two-sided $\CMI$ sandwich proves that arbitrarily pure states ($d_1=1$) saturate $\CMI/\CH \to d+1$, and yields explicit full-rank weights $W_\delta \succ 0$ in every $d \ge 3$ where $\rho_m = \Id_d/d$ attains ratio $3$ while a nearly rank-deficient state $\rho_\epsilon$ attains $\CMI/\CH \to d+1$ and $\CNH/\CH \to \frac{d+1+\sqrt{(d-5)^2+6(d-2)}}{2} > \max(3, d-\frac{1}{2})$.
+\item \textbf{Exact All-Regime $\CNH$ Phase Transition and Analytic $\CMI > \CNH$ Separation (Theorem~\ref{thm:exactNH}).}
+Via explicit closed-form primal--dual SDP certificates $(L^*(\tau_{\mathrm{eff}}), D(\lambda^*))$ with zero duality gap across the entire positive parameter quadrant $(p_1,p_2,U,V > 0)$, we solve $\CNH$ exactly for all $d_1 \ge 1, d_2 \ge 2$, uncovering an exact second-order phase transition at $\tau = d_2/(d_2+1)$ between a rational linear phase and a square-root coupled phase. In the balanced limit, $\CMI/\CNH$ is uniquely maximized at $2d_1 U = (d_2+1)V$ and $d_2 = 2$ (for every $d \ge 3$) at $4-2\sqrt{2} \approx 1.17157$ ($+17.16\%$), with an explicit finite full-rank qutrit witness strictly exceeding $1.162$ ($+16.2\%$).
+\end{enumerate}
+The universal all-$d$ algebraic, combinatorial, and finite-witness inequality cores are formally verified in pure-\texttt{Init} Lean~4.36.0 (29 theorems, zero \texttt{sorry}, zero \texttt{Classical.choice}), complemented by exact zero-float SymPy pivoted Hermitian $LDL^\dagger$ matrix certificates; the operator-theoretic steps (Haar twirling, Schur complements, and SDP duality) are proved analytically in full detail.
+\end{abstract}
+
+\section{Introduction}
+
+Quantum metrology characterizes the fundamental precision limits for estimating a parameter vector $\theta = (\theta_1,\dots,\theta_p) \in \R^p$ encoded in a smooth family of $d$-dimensional density matrices $\rho_\theta$~\cite{Holevo1982,Helstrom1976,Demkowicz2020}.
+Whereas single-parameter estimation admits an optimal projective measurement saturating the symmetric logarithmic derivative (SLD) quantum Cram\'er--Rao bound $\CSLD$ on a single copy of $\rho_\theta$, simultaneous estimation of multiple non-commuting parameters suffers from fundamental measurement incompatibility~\cite{GillMassar2000,Ragy2016,Albarelli2020}.
+Consequently, collective (entangling) measurements performed jointly on $n$ copies $\rho_\theta^{\otimes n}$ can strictly outperform every separable (single-copy) measurement strategy.
+
+For any positive-definite weight matrix $W \succ 0$, this gap is organized by a four-level hierarchy of scalar precision bounds:
+\begin{equation}\label{eq:hierarchy}
+\CSLD(\rho,W) \;\le\; \CH(\rho,W) \;\le\; \CNH(\rho,W) \;\le\; \CMI(\rho,W).
+\end{equation}
+Here $\CH(\rho,W)$ is the Holevo Cram\'er--Rao bound~\cite{Holevo1982}, which is asymptotically achievable by collective measurements on $\rho_\theta^{\otimes n}$ via local asymptotic normality~\cite{KahnGuta2009,Yamagata2013,Yang2019}.
+On the single-copy side, $\CMI(\rho,W) = \inf_M \Tr\bigl(W F(M)^{-1}\bigr)$ is the exact minimum weighted mean-squared error achievable by single-copy POVMs (allowing classical randomization over POVMs), while $\CNH(\rho,W)$ is the Nagaoka--Hayashi semidefinite programming (SDP) relaxation of single-copy estimation~\cite{Nagaoka1989,Hayashi2005,Conlon2021}.
+A central open program in multiparameter quantum metrology is to determine the sharp dimension-dependent ceilings on the collective enhancement ratios $\CNH/\CH$, $\CMI/\CH$, and $\CMI/\CSLD$, as well as the exact tightness of the Nagaoka--Hayashi relaxation $\CNH \le \CMI$~\cite{HayashiOuyang2023,Das2025,YamagataIkeura2026}.
+
+\subsection{Context and Prior Open Problems}
+
+In a systematic study of collective enhancement without entangling measurements, Das, Conlon, Suzuki, Yung, Lam, and Assad~\cite{Das2025} established several dimension-dependent bounds and formulated sharp conjectures for qudit estimation:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item For orthonormal-basis (ONB) state tomography of a $d$-dimensional qudit ($\rho_\theta = \Id_d/d + \sum_{j=1}^{d^2-1} \theta_j E_j$, $W = \Id_{d^2-1}$), Das et al.~\cite[Sec.~1 and Sec.~5]{Das2025} observed numerically that the collective enhancement ratio at fixed purity decreases with purity and is at most $d+1$, proved a $d+1$ ceiling for subsets of Gell-Mann parameters at the maximally mixed state $\rho_m = \Id_d/d$, noted loose $d+2$ upper bounds in related settings, and conjectured that for any $n$-parameter qudit model the collective enhancement is bounded by $\min(n, d+1)$ and maximized by ONB tomography of $\rho_m$.
+\item For general $p$-parameter models and arbitrary positive-definite weight matrices $W \succ 0$, randomizing over the $p$ separate SLD eigenbasis measurements gives the folklore parameter-count bound $\CMI(\rho,W)/\CSLD(\rho,W) \le p$ (cf.~\cite{GillMassar2000,Ragy2016}), which grows quadratically as $d^2-1$ in full tomography. Whether a universal \emph{linear-in-$d$} analytical ceiling holds across all smooth models, full-rank states, and arbitrary weights $W \succ 0$ remained open.
+\item For arbitrary positive-definite weights $W \succ 0$ (\cite[Appendix]{Das2025}), Das et al.\ tested weighted enhancement numerically at $\rho_m$ and random states, leaving open whether $\rho_m$-dominance and purity monotonicity persist under general weights in dimensions $d \ge 3$.
+\item Finally, while Hayashi and Ouyang~\cite{HayashiOuyang2023} established the existence of models with $\CMI > \CNH$ and Yamagata and Ikeura~\cite{YamagataIkeura2026} recently certified numerical relative gaps exceeding $14\%$ and $11\%$ above $\CNH$ in eight-parameter qutrit models via a matrix sum-of-squares hierarchy (Q-StARC), no exact all-dimension analytical formula for $\CNH$ with matching primal--dual SDP certificates producing an exact closed-form separation $\CMI/\CNH$ across all $d \ge 3$ was previously known.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}
+\toprule
+\textbf{Problem} & \textbf{Prior Status} & \textbf{Result in This Paper} \\
+\midrule
+Full ONB tomography ($W = \Id_{d^2-1}$, $\rho > 0$, all $d \ge 2$) & Numerical $\le d+1$ ceiling and $\rho_m$-maximality conjectured; loose $d+2$ bounds~\cite{Das2025} & \textbf{Theorem~\ref{thm:conj1}:} Exact spectral stability proves $\CMI/\CH \le d+1$ unconditionally (2-designs); equals $d+1$ iff $\rho = \Id_d/d$ \\
+Universal single-copy vs.\ SLD bound (all $p, \rho > 0, W \succ 0$) & Separate-SLD bound $\CMI/\CSLD \le p$ (quadratic $d^2-1$ in $d$)~\cite{GillMassar2000,Ragy2016} & \textbf{Theorem~\ref{thm:universal}:} Explicit POVM $M_{\mathrm{EP}}$ proves $F \succeq \frac{1}{2d-1}\JSLD$, sharp linear ceiling $\min(p, 2d-1)$ \\
+Weighted $\rho_m$-dominance ($W \succ 0$, $d \ge 3$) & Conjectured $\rho_m$-maximality and purity decrease in unweighted tests~\cite{Das2025} & \textbf{Theorem~\ref{thm:twoblock}:} Refuted for all $d \ge 3$: $\rho_m$ gives $3$ vs.\ $\rho_\epsilon$ attaining $d+1$ ($\CMI$) and $\Theta(d)$ ($\CNH$) \\
+Strict $\CMI > \CNH$ gap (all $d \ge 3$) & Existence~\cite{HayashiOuyang2023}; certified numerical qutrit gaps $> 14\%, 11\%$~\cite{YamagataIkeura2026} & \textbf{Theorem~\ref{thm:exactNH}:} Exact all-regime two-phase $\CNH$ formula; analytic gap $4-2\sqrt{2} \approx +17.16\%$ ($> +16.2\%$ finite qutrit) \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the four main theorems proved in this paper relative to prior literature.}
+\label{tab:summary}
+\end{table}
+
+\subsection{Statement of Main Results}
+
+Throughout this paper, $\mathcal{H} \cong \C^d$ ($d \ge 2$) is a finite-dimensional Hilbert space, $\Herm(\C^d)$ denotes the real vector space of Hermitian $d \times d$ matrices, $\Herm_0(\C^d) = \{H \in \Herm(\C^d) : \Tr(H) = 0\}$ is the $(d^2-1)$-dimensional traceless subspace with inner product $\langle A, B\rangle_{\mathrm{HS}} = \Tr(AB)$, and $\Sym(\R^p)$ denotes the space of real symmetric $p \times p$ matrices.
+A state $\rho \in \Herm(\C^d)$ is \emph{full-rank} (written $\rho > 0$) if all its eigenvalues are strictly positive and $\Tr(\rho) = 1$.
+
+\begin{theorem}[Sharp Unweighted Collective-Enhancement Ceiling for All Full-Rank States]\label{thm:conj1}
+Let $d \ge 2$, let $\{E_j\}_{j=1}^{d^2-1}$ be any Hilbert--Schmidt orthonormal basis of $\Herm_0(\C^d)$, and consider the full state-tomography model $\rho_\theta = \Id_d/d + \sum_{j=1}^{d^2-1} \theta_j E_j$ with identity weight $W = \Id_{d^2-1}$.
+For every full-rank state $\rho > 0$ with eigenvalues $p_1,\dots,p_d > 0$ ($\sum_{a=1}^d p_a = 1$):
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item The SLD and Holevo bounds admit the exact closed forms
+\begin{equation}\label{eq:t1-exact}
+\CSLD(\rho) = d - \sum_{a=1}^d p_a^2, \qquad
+\CH(\rho) = d - \sum_{a=1}^d p_a^2 + \sum_{1 \le a < b \le d} |p_a - p_b|.
+\end{equation}
+\item Every finite complex projective $2$-design POVM (which exists unconditionally in every dimension $d \ge 2$) with its canonical linear estimator yields the uniform upper bound (cf.~\cite{Scott2006,ZhuEnglert2011})
+\begin{equation}\label{eq:t1-2des}
+\CNH(\rho) \;\le\; \CMI(\rho) \;\le\; d^2 + d - 1 - \sum_{a=1}^d p_a^2.
+\end{equation}
+\item The following exact spectral stability identity holds identically:
+\begin{equation}\label{eq:t1-stab}
+(d+1)\CH(\rho) - \Bigl(d^2 + d - 1 - \sum_{a=1}^d p_a^2\Bigr) \;=\; \sum_{1 \le a < b \le d} |p_a - p_b|\bigl(d + 1 - |p_a - p_b|\bigr) \;\ge\; 0.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:t1-ratio}
+\frac{\CNH(\rho)}{\CH(\rho)} \;\le\; \frac{\CMI(\rho)}{\CH(\rho)} \;\le\; d + 1.
+\end{equation}
+Moreover, $\CNH(\rho)/\CH(\rho) = d+1$ (equivalently, $\CMI(\rho)/\CH(\rho) = d+1$) if and only if $\rho = \Id_d/d$, where $\CNH(\Id_d/d) = \CMI(\Id_d/d) = (d+1)\CH(\Id_d/d) = (d+1)(d^2-1)/d$.
+\end{enumerate}
+\end{theorem}
+
+Note that in~\eqref{eq:t1-ratio}, the characterization of $\rho = \Id_d/d$ refers specifically to saturating the $d+1$ ceiling; for $d = 2$, the first inequality $\CNH(\rho) \le \CMI(\rho)$ is an equality for every full-rank qubit state~\cite{Nagaoka1989,Hayashi2005}.
+
+Our second main result removes both the full-tomography restriction and the identity-weight restriction, proving a universal linear-in-$d$ Loewner bound across all smooth models, full-rank states, and positive-definite weights.
+
+\begin{theorem}[Universal $(2d-1)$ Single-Copy Loewner Hierarchy]\label{thm:universal}
+Let $d \ge 2$, let $\rho_\theta$ be any smooth $p$-parameter family of $d$-dimensional states ($1 \le p \le d^2-1$) with non-singular SLD quantum Fisher information matrix $\JSLD(\rho) \succ 0$ at a full-rank state $\rho = \sum_{a=1}^d p_a \ketbra{a}{a} > 0$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item The $d(2d-1)$-outcome Eigenbasis-Plus-Pairwise-Coherence POVM $M_{\mathrm{EP}}(\rho)$, defined with uniform weight $\frac{1}{2d-1}$ on the eigenbasis $\{\ketbra{a}{a}\}_{a=1}^d$ and on the $2\binom{d}{2}$ two-level coherence bases $\{\ketbra{\pm_{ab}}{\pm_{ab}}\}$ and $\{\ketbra{\pm i_{ab}}{\pm i_{ab}}\}$ ($1 \le a < b \le d$), satisfies $\sum M_{\mathrm{EP}}(\rho) = \Id_d$ and the universal matrix Loewner inequality
+\begin{equation}\label{eq:t2-loewner}
+F\bigl(M_{\mathrm{EP}}(\rho)\bigr) \;\succeq\; \frac{1}{2d - 1}\, \JSLD(\rho).
+\end{equation}
+\item For every positive-definite weight matrix $W \succ 0$,
+\begin{equation}\label{eq:t2-bound}
+\frac{\CNH(\rho,W)}{\CSLD(\rho,W)} \;\le\; \frac{\CMI(\rho,W)}{\CSLD(\rho,W)} \;\le\; \min(p,\, 2d - 1),
+\end{equation}
+and hence also $\CNH(\rho,W)/\CH(\rho,W) \le \CMI(\rho,W)/\CH(\rho,W) \le \min(p, 2d-1)$.
+\item The constant $2d - 1$ in~\eqref{eq:t2-bound} is sharp in every dimension $d \ge 2$: for $d=2$ it is attained identically at $\rho = \Id_2/2$, and for every $d \ge 3$ there exist full-rank states and weights attaining $\CMI(\rho,W)/\CSLD(\rho,W) \to 2d - 1$.
+\end{enumerate}
+\end{theorem}
+
+To analyze the sharpness of $2d-1$ and $d+1$, the breakdown of weighted $\rho_m$-dominance, and the exact Nagaoka--Hayashi separation, we introduce a single unified $U(d_1) \times SU(d_2)$-covariant two-block model.
+Fix any integer partition $d = d_1 + d_2$ with $d_1 \ge 1$ and $d_2 \ge 2$, decompose $\C^d = V_1 \oplus V_2$ with orthogonal projections $P_1, P_2$ ($\rank P_1 = d_1$, $\rank P_2 = d_2$), and consider the two-level spectrum state
+\begin{equation}\label{eq:two-block-state}
+\rho(p_1,p_2) \;=\; p_1 P_1 + p_2 P_2, \qquad p_1, p_2 > 0, \quad d_1 p_1 + d_2 p_2 = 1.
+\end{equation}
+Let $p_A = 2d_1 d_2$, $p_B = d_2^2 - 1$, $p = p_A + p_B$, and let $\{E_j\}_{j=1}^p = \mathcal{E}_A \cup \mathcal{E}_B$ be the orthonormal traceless Hermitian basis where:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item $\mathcal{E}_A = \{X_{ab}, Y_{ab}\}_{a \in V_1,\, b \in V_2}$ consists of the $2 d_1 d_2$ inter-block coherence generators
+$X_{ab} = \frac{1}{\sqrt{2}}(\ketbra{a}{b} + \ketbra{b}{a})$ and $Y_{ab} = \frac{1}{\sqrt{2}}(-i\ketbra{a}{b} + i\ketbra{b}{a})$;
+\item $\mathcal{E}_B$ is any orthonormal basis of $\Herm_0(V_2) \cong \mathfrak{su}(d_2)$ (embedded in $\Herm_0(\C^d)$ via $P_2$).
+\end{itemize}
+Given SLD-rescaled block weights $U, V > 0$, define the diagonal weight matrix $W_{U,V} = w_A \Id_{p_A} \oplus w_B \Id_{p_B}$ with
+\begin{equation}\label{eq:two-block-weights}
+w_A \;=\; \frac{U}{d_1 d_2 (p_1 + p_2)}, \qquad w_B \;=\; \frac{V}{p_2 (d_2^2 - 1)},
+\end{equation}
+normalized so that $\CSLD(\rho(p_1,p_2), W_{U,V}) = U + V$.
+
+\begin{theorem}[Two-Block Sandwich and Refutation of Weighted $\rho_m$-Dominance]\label{thm:twoblock}
+For the two-block model $(\rho(p_1,p_2), W_{U,V})$ with any $d_1 \ge 1$, $d_2 \ge 2$, and $p_1, p_2, U, V > 0$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item The SLD and Holevo bounds are given exactly by
+\begin{equation}\label{eq:t3-CH}
+\CSLD(\rho(p_1,p_2), W_{U,V}) = U + V, \qquad
+\CH(\rho(p_1,p_2), W_{U,V}) = \frac{2\max(p_1,p_2)}{p_1 + p_2}\, U + V.
+\end{equation}
+\item The exact single-copy bound $\CMI$ satisfies the finite-spectrum two-sided sandwich
+\begin{equation}\label{eq:t3-sandwich}
+\frac{\bigl(\sqrt{2d_1 U} + \sqrt{(d_2+1)V}\bigr)^2}{1 + p_2/p_1}
+\le \CMI\bigl(\rho(p_1,p_2), W_{U,V}\bigr)
+\le \bigl(\sqrt{2d_1 U} + \sqrt{(d_2+1)V}\bigr)^2 + \frac{2 d_2 p_2}{p_1 + p_2}\, U.
+\end{equation}
+In particular, as $p_2 \to 0^+$ (with $p_1 = (1-d_2 p_2)/d_1 \to 1/d_1$), $\CMI \to (\sqrt{2d_1 U} + \sqrt{(d_2+1)V})^2$, which gives:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+\item $\max_{U,V>0} \lim_{p_2 \to 0^+} \CMI/\CSLD = 2d_1 + d_2 + 1$, attaining $2d - 1$ when $d_1 = d - 2, d_2 = 2$;
+\item $\max_{U,V>0} \lim_{p_2 \to 0^+} \CMI/\CH = d_1 + d_2 + 1 = d + 1$ for every partition $d_1 + d_2 = d$ (including arbitrarily pure states $d_1 = 1$, where $\Tr(\rho^2) \to 1$).
+\end{enumerate}
+\item \emph{All-Dimension Refutation of Weighted $\rho_m$-Dominance.}
+For every $d \ge 3$, set $d_1 = d - 2$, $d_2 = 2$, and extend $W_{U,V}$ to the full $(d^2-1)$-parameter tomography weight $W_\delta = W_{U,V} \oplus \delta \Id_{d_1^2} \succ 0$ ($\delta > 0$).
+Fix $U, V > 0$ and take any joint limit $p_2 = \epsilon \to 0^+$ and $\delta \to 0^+$ (which automatically implies $\delta/w_B = 3\epsilon\delta/V \to 0^+$).
+Then at the maximally mixed state $\rho_m = \Id_d/d$,
+\begin{equation}\label{eq:t3-rhom}
+\lim_{\epsilon,\delta \to 0^+} \frac{\CNH(\rho_m, W_\delta)}{\CH(\rho_m, W_\delta)} \;=\; \lim_{\epsilon,\delta \to 0^+} \frac{\CMI(\rho_m, W_\delta)}{\CH(\rho_m, W_\delta)} \;=\; 3,
+\end{equation}
+whereas at $\rho_\epsilon = \rho(p_1,\epsilon)$ (with the exact same full-rank weight matrix $W_\delta$), both limits exist and satisfy
+\begin{equation}\label{eq:t3-refute}
+\begin{aligned}
+\max_{U,V>0} \lim_{\epsilon,\delta \to 0^+} \frac{\CMI(\rho_\epsilon, W_\delta)}{\CH(\rho_\epsilon, W_\delta)} &= d + 1, \\
+\max_{U,V>0} \lim_{\epsilon,\delta \to 0^+} \frac{\CNH(\rho_\epsilon, W_\delta)}{\CH(\rho_\epsilon, W_\delta)} &= \frac{d + 1 + \sqrt{(d - 5)^2 + 6(d - 2)}}{2} > \max\!\Bigl(3,\, d - \tfrac{1}{2}\Bigr).
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Our fourth main theorem solves the Nagaoka--Hayashi SDP on the two-block family in exact closed form across the \emph{entire} positive parameter quadrant $(p_1, p_2, U, V > 0)$ for all dimensions $d_1 \ge 1, d_2 \ge 2$, revealing an exact second-order phase transition at $\tau = \frac{d_2}{d_2+1}$ and yielding a closed-form analytic separation $\CMI > \CNH$.
+
+\begin{theorem}[Exact All-Regime Nagaoka--Hayashi Phase Transition and Analytic $\CMI > \CNH$ Separation]\label{thm:exactNH}
+For every $d_1 \ge 1$, $d_2 \ge 2$, and $p_1, p_2, U, V > 0$ with $d_1 p_1 + d_2 p_2 = 1$, define the coupling scale and dimensionless regime parameter
+\begin{equation}\label{eq:t4-params}
+C_{\mathrm{cross}} := \sqrt{\frac{p_1}{p_1+p_2}\,\frac{d_2-1}{d_2}\,(2d_1)(d_2+1)\,U V}, \qquad
+\tau := \frac{w_B p_1 d_1 (d_2^2 - 1)}{C_{\mathrm{cross}}} = \sqrt{\frac{d_1 d_2 p_1 (p_1+p_2) V}{2 p_2^2 (d_2^2 - 1) U}}.
+\end{equation}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item \emph{Exact All-Regime Two-Phase Formula.}
+Across the entire positive quadrant $(p_1, p_2, U, V > 0)$, the Nagaoka--Hayashi bound is given exactly by
+\begin{equation}\label{eq:t4-formula}
+\CNH\bigl(\rho(p_1,p_2), W_{U,V}\bigr) \;=\;
+\begin{cases}
+\displaystyle \frac{2(d_1 p_1 + p_2)}{p_1 + p_2}\, U + (d_2 + 1) V + 2 C_{\mathrm{cross}}, & \displaystyle \tau \ge \frac{d_2}{d_2 + 1}, \\[12pt]
+\displaystyle \frac{2}{p_1 + p_2}\, U + \frac{d_2 + 1}{d_2 p_2}\, V, & \displaystyle 0 < \tau \le \frac{d_2}{d_2 + 1},
+\end{cases}
+\end{equation}
+certified everywhere by an explicit closed-form primal--dual optimal pair $\bigl(L^*(\tau_{\mathrm{eff}}), D(\lambda^*)\bigr)$ with zero duality gap.
+\item \emph{Exact Second-Order Phase Transition.}
+Let $r := \frac{d_2+1}{d_2}\tau$. For every sub-threshold point $0 < \tau < \frac{d_2}{d_2+1}$ (i.e.\ $0 < r < 1$), the rational linear branch strictly exceeds the square-root branch by the exact identity
+\begin{equation}\label{eq:t4-excess}
+\CNH\bigl(\rho(p_1,p_2), W_{U,V}\bigr) - \left(\frac{2(d_1 p_1 + p_2)}{p_1 + p_2}\, U + (d_2 + 1) V + 2 C_{\mathrm{cross}}\right)
+\;=\; C_{\mathrm{cross}}\,\frac{(1 - r)^2}{r} \;>\; 0.
+\end{equation}
+In particular, $\CNH$ is $C^1$-smooth across $\tau = \frac{d_2}{d_2+1}$ with a discontinuous second derivative, establishing that $\tau = \frac{d_2}{d_2+1}$ is the exact sharp phase boundary.
+\item \emph{Strict Analytic $\CMI > \CNH$ Separation in Every Dimension $d \ge 3$.}
+For every $d_1 \ge 1, d_2 \ge 2$, the asymptotic separation $\lim_{p_2 \to 0^+} \CMI(\rho(p_1,p_2), W_{U,V}) / \CNH(\rho(p_1,p_2), W_{U,V})$ over all $U, V > 0$ is uniquely maximized at the balanced ratio $2d_1 U = (d_2 + 1)V$, attaining
+\begin{equation}\label{eq:t4-sep}
+\max_{U,V>0} \lim_{p_2 \to 0^+} \frac{\CMI\bigl(\rho(p_1,p_2), W_{U,V}\bigr)}{\CNH\bigl(\rho(p_1,p_2), W_{U,V}\bigr)} \;=\; \frac{2}{1 + \sqrt{(d_2 - 1)/d_2}} \;=\; 2 d_2 \left(1 - \sqrt{\frac{d_2 - 1}{d_2}}\right) \;>\; 1.
+\end{equation}
+This separation is strictly decreasing in $d_2 \ge 2$ and attains its maximum at $d_2 = 2$ (possible in every dimension $d \ge 3$) at the exact algebraic constant
+\begin{equation}\label{eq:t4-maxsep}
+4 - 2\sqrt{2} \;\in\; (1.17157,\, 1.17158) \qquad (+17.16\% \text{ above } \CNH).
+\end{equation}
+Moreover, for the explicit finite full-rank qutrit state $d_1 = 1$, $d_2 = 2$, $p_1 = \frac{49}{50}$, $p_2 = \frac{1}{100}$ with $U = 3, V = 2$, we have $\tau^2 = 2156 > \frac{4}{9}$ and strictly $\CMI/\CNH \ge \frac{784}{33(12 + 84/\sqrt{99})} > \frac{1162}{1000} = 1.162$.
+\end{enumerate}
+\end{theorem}
+
+\section{Preliminaries and Multiparameter Metrology Bounds}
+
+Let $\theta \mapsto \rho_\theta$ be a smooth $p$-parameter family of density matrices on $\C^d$ around a point $\theta_0$ where $\rho := \rho_{\theta_0} > 0$, and write $E_j := \partial_{\theta_j} \rho_\theta|_{\theta=\theta_0} \in \Herm_0(\C^d)$ ($j = 1,\dots,p$), assumed linearly independent.
+For any Hermitian operator $H \in \Herm(\C^d)$, the anticommutator superoperator $\mathcal{L}_\rho(H) := \frac{1}{2}(\rho H + H \rho)$ is strictly positive-definite on $\Herm(\C^d)$ whenever $\rho > 0$; in an eigenbasis $\rho = \sum_{a=1}^d p_a \ketbra{a}{a}$, its inverse acts entrywise by $\bigl(\mathcal{L}_\rho^{-1}(E)\bigr)_{ab} = \frac{2}{p_a + p_b} E_{ab}$.
+
+\subsection{SLD, Holevo, Nagaoka--Hayashi, and Single-Copy Bounds}
+
+\begin{definition}[Precision Bounds]\label{def:bounds}
+Fix a real symmetric positive-definite weight matrix $W \in \Sym(\R^p)$, $W \succ 0$.
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{SLD bound:} The symmetric logarithmic derivative operators are $L_j := \mathcal{L}_\rho^{-1}(E_j)$, the SLD quantum Fisher information matrix is $(\JSLD)_{jk} := \Tr(\rho \frac{L_j L_k + L_k L_j}{2}) = \Tr(E_j L_k)$, and $\CSLD(\rho,W) := \Tr(W \JSLD^{-1})$.
+\item \textbf{Holevo bound:} A $p$-tuple $X = (X_1,\dots,X_p) \in \Herm(\C^d)^p$ is \emph{locally unbiased} at $\rho$ if $\Tr(\rho X_j) = 0$ and $\Tr(E_k X_j) = \delta_{jk}$ for all $j,k$. Defining the Hermitian $p \times p$ matrix $Z(X)_{jk} := \Tr(\rho X_j X_k)$, the Holevo Cram\'er--Rao bound is
+\begin{equation}\label{eq:def-CH}
+\begin{aligned}
+\CH(\rho,W) &:= \min_{X \text{ loc.\ unb.}} \Bigl\{ \Tr\bigl(W \operatorname{Re} Z(X)\bigr) + \bigl\| W^{1/2} \operatorname{Im} Z(X) W^{1/2} \bigr\|_1 \Bigr\} \\
+&= \min_{\substack{X \text{ loc.\ unb.} \\ V \in \Sym(\R^p)}} \bigl\{ \Tr(W V) \;\big|\; V \succeq Z(X) \bigr\},
+\end{aligned}
+\end{equation}
+where $\|A\|_1 = \Tr\sqrt{A^\dagger A}$ is the trace norm, $\operatorname{Re} Z = \frac{Z+Z^T}{2}$, and $\operatorname{Im} Z = \frac{Z-Z^T}{2i}$~\cite{Holevo1982,Albarelli2020}.
+\item \textbf{Single-copy measurement-incompatibility bound:} For any discrete POVM $M = \{M_m\}$ ($\sum_m M_m = \Id_d$, $M_m \succeq 0$) with outcome probabilities $q_m(\theta) = \Tr(\rho_\theta M_m)$, its classical Fisher information matrix has entries $F(M)_{jk} = \sum_{m: q_m > 0} \frac{\Tr(E_j M_m)\Tr(E_k M_m)}{q_m}$. The exact single-copy bound is
+\begin{equation}\label{eq:def-CMI}
+\CMI(\rho,W) := \inf \bigl\{ \Tr\bigl(W F(M)^{-1}\bigr) : M \text{ is a single-copy POVM with } F(M) \succ 0 \bigr\}.
+\end{equation}
+Equivalently, $\CMI(\rho,W)$ is the infimum of $\sum_{j,k} W_{jk} \sum_m \hat{\theta}_j(m)\hat{\theta}_k(m)\Tr(\rho M_m)$ over all single-copy POVMs $M$ and locally unbiased estimators $\hat{\theta}(m) \in \R^p$ satisfying $\sum_m \hat{\theta}_j(m) \Tr(\rho M_m) = 0$ and $\sum_m \hat{\theta}_j(m)\Tr(E_k M_m) = \delta_{jk}$.
+\item \textbf{Nagaoka--Hayashi SDP bound:} Given any single-copy POVM $M$ and locally unbiased estimator $\hat{\theta}$, setting $X_j := \sum_m \hat{\theta}_j(m) M_m$ and $\mathbb{L} := \sum_m (\hat{\theta}(m)\hat{\theta}(m)^T) \otimes M_m \in \Herm(\C^p \otimes \C^d)$ yields a matrix satisfying $\mathbb{L}^{T_1} = \mathbb{L}$ (transpose on the first factor $\C^p$, i.e.\ $\mathbb{L}_{jk} = \mathbb{L}_{kj}$) and, by operator Cauchy--Schwarz, $\mathbb{L} \succeq X_{\mathrm{col}} X_{\mathrm{col}}^\dagger$, where $X_{\mathrm{col}} = [X_1; \dots; X_p] \in \C^{pd \times d}$. Relaxing $\mathbb{L}$ to all Hermitian matrices satisfying these two constraints defines the Nagaoka--Hayashi bound~\cite{Hayashi2005,Conlon2021}:
+\begin{equation}\label{eq:def-CNH}
+\CNH(\rho,W) := \min_{X, \mathbb{L}} \Bigl\{ \Tr\bigl[(W \otimes \rho)\mathbb{L}\bigr] \;\Big|\; X \text{ loc.\ unb.},\; \mathbb{L}^{T_1} = \mathbb{L},\; \mathbb{L} \succeq X_{\mathrm{col}} X_{\mathrm{col}}^\dagger \Bigr\}.
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+When $X = (X_1,\dots,X_p)$ is fixed, rescaling $L := (W^{1/2} \otimes \rho^{1/2})\mathbb{L}(W^{1/2} \otimes \rho^{1/2})$ preserves $T_1$-symmetry (because $W^{1/2}$ is real symmetric) and transforms the inner SDP in~\eqref{eq:def-CNH} into the canonical form
+\begin{equation}\label{eq:nh-primal}
+\CNH(\rho,W; X) \;=\; \min_{L \in \Herm(\C^{pd})} \Bigl\{ \Tr(L) \;\Big|\; L^{T_1} = L,\; L \succeq Q \Bigr\},
+\end{equation}
+where $Q := Y Y^\dagger$ and $Y := (W^{1/2} \otimes \rho^{1/2}) X_{\mathrm{col}}$ has $j$-th $d \times d$ block $Y_j = \sum_l (W^{1/2})_{jl} \rho^{1/2} X_l$.
+Since $L = (1 + \|Q\|_{\mathrm{op}})\Id_{pd}$ is strictly feasible, Slater's condition holds, and strong Lagrangian duality yields the exact dual SDP
+\begin{equation}\label{eq:nh-dual}
+\CNH(\rho,W; X) \;=\; \max_{D \in \Herm(\C^{pd})} \Bigl\{ \Tr(D Q) \;\Big|\; D \succeq 0,\; \tfrac{1}{2}(D + D^{T_1}) = \Id_{pd} \Bigr\}.
+\end{equation}
+Indeed, for any primal-feasible $L$ and dual-feasible $D$, $\Tr(L) - \Tr(DQ) = \Tr\bigl(D(L - Q)\bigr) + \Tr\bigl((\Id_{pd} - D)L\bigr) = \Tr\bigl(D(L-Q)\bigr) \ge 0$, because $\Id_{pd} - D$ is $T_1$-skew-symmetric while $L$ is $T_1$-symmetric.
+
+\subsection{Complex Projective \texorpdfstring{$2$}{2}-Designs and an Index-Swap Tensor Lemma}
+
+A finite collection of unit vectors $\{\ket{u_m}\}_{m=1}^N \subset \C^d$ is a \emph{complex projective $2$-design} if
+\begin{equation}\label{eq:2design}
+\frac{1}{N} \sum_{m=1}^N \ketbra{u_m}{u_m}^{\otimes 2} \;=\; \frac{2}{d(d+1)} \Pi_{\mathrm{sym}}^{(2)} \;=\; \frac{\Id_d \otimes \Id_d + \mathbb{F}_d}{d(d+1)},
+\end{equation}
+where $\Pi_{\mathrm{sym}}^{(2)}$ is the orthogonal projector onto the symmetric subspace of $\C^d \otimes \C^d$ and $\mathbb{F}_d$ is the swap operator.
+By Seymour and Zaslavsky~\cite{SeymourZaslavsky1984} (and explicit constructions in~\cite{Renes2004,RoyScott2009}), finite complex projective $2$-designs exist unconditionally in \emph{every} dimension $d \ge 2$, with no dependence on Zauner's unproved SIC-POVM conjecture.
+Tracing out the second factor in~\eqref{eq:2design} gives the $1$-design completeness relation $\sum_{m=1}^N \frac{d}{N}\ketbra{u_m}{u_m} = \Id_d$, so $M_m := \frac{d}{N}\ketbra{u_m}{u_m}$ is always a valid rank-1 POVM.
+
+We next prove an elementary index-swap operator norm bound that powers the dual SDP positivity proofs in Theorems~\ref{thm:conj1}, \ref{thm:twoblock}(c), and~\ref{thm:exactNH}.
+
+\begin{lemma}[Index-Swap Operator Norm Bound]\label{lem:index-swap}
+Let $\{E_k\}_{k=1}^{m^2-1}$ be any Hilbert--Schmidt orthonormal basis of $\Herm_0(\C^m)$ ($m \ge 2$), and form the $(m^2-1)m \times m$ stacked matrix $E_{\mathrm{col}} = [E_1;\dots;E_{m^2-1}]$.
+Then the $T_1$-transposed Gram matrix $(E_{\mathrm{col}} E_{\mathrm{col}}^\dagger)^{T_1} \in \Herm(\C^{m^2-1} \otimes \C^m)$, whose $(j,k)$ block is $E_k E_j$, satisfies
+\begin{equation}\label{eq:cyclic-norm}
+-\Id_{(m^2-1)m} \;\preceq\; (E_{\mathrm{col}} E_{\mathrm{col}}^\dagger)^{T_1} \;\preceq\; \Id_{(m^2-1)m}.
+\end{equation}
+Moreover, on the $m$-dimensional range of $E_{\mathrm{col}}$, we have
+\begin{equation}\label{eq:casimir-action}
+(E_{\mathrm{col}} E_{\mathrm{col}}^\dagger) E_{\mathrm{col}} \;=\; \frac{m^2 - 1}{m} E_{\mathrm{col}}, \qquad
+(E_{\mathrm{col}} E_{\mathrm{col}}^\dagger)^{T_1} E_{\mathrm{col}} \;=\; -\frac{1}{m} E_{\mathrm{col}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Extend $\{E_k\}_{k=1}^{m^2-1}$ by $E_0 := \Id_m / \sqrt{m}$ to an orthonormal basis of all $m \times m$ complex matrices under $\langle A, B \rangle = \Tr(A^\dagger B)$.
+Fix any vector $\ket{\Psi} = (\ket{v_k})_{k=1}^{m^2-1} \in \C^{m^2-1} \otimes \C^m$, and define the $3$-index tensor
+\[
+T_{b,c,e} := \sum_{k=1}^{m^2-1} (v_k)_b\, (E_k)_{c,e} \qquad (b,c,e \in \{1,\dots,m\}).
+\]
+Since $\{E_k\}_{k=1}^{m^2-1}$ is orthonormal in $\C^{m \times m}$, Parseval's identity applied for each fixed $b$ gives
+\[
+\sum_{b,c,e=1}^m |T_{b,c,e}|^2 \;=\; \sum_{b=1}^m \sum_{k=1}^{m^2-1} |(v_k)_b|^2 \;=\; \sum_{k=1}^{m^2-1} \|v_k\|^2 \;=\; \|\Psi\|^2.
+\]
+Using Hermiticity $(E_j)_{c,e} = (E_j)_{e,c}^*$, we have $\sum_{j=1}^{m^2-1} (v_j)_b^* (E_j)_{c,e} = \bigl(\sum_{j=1}^{m^2-1} (v_j)_b (E_j)_{e,c}\bigr)^* = T_{b,e,c}^*$.
+Expanding the quadratic form of $(E_{\mathrm{col}} E_{\mathrm{col}}^\dagger)^{T_1}$ directly in matrix coordinates therefore gives
+\[
+\bra{\Psi} (E_{\mathrm{col}} E_{\mathrm{col}}^\dagger)^{T_1} \ket{\Psi}
+\;=\; \sum_{j,k=1}^{m^2-1} \sum_{b,c,e=1}^m (v_j)_b^*\, (E_k)_{b,c}\, (E_j)_{c,e}\, (v_k)_e
+\;=\; \sum_{b,c,e=1}^m T_{b,e,c}^*\, T_{e,b,c}.
+\]
+Because the index swap $(b,e,c) \mapsto (e,b,c)$ is a bijection on $\{1,\dots,m\}^3$, Cauchy--Schwarz immediately implies
+\[
+\bigl|\bra{\Psi} (E_{\mathrm{col}} E_{\mathrm{col}}^\dagger)^{T_1} \ket{\Psi}\bigr| \;\le\; \sum_{b,c,e=1}^m |T_{b,e,c}|\,|T_{e,b,c}| \;\le\; \sum_{b,c,e=1}^m |T_{b,c,e}|^2 \;=\; \|\Psi\|^2,
+\]
+which proves~\eqref{eq:cyclic-norm}.
+For~\eqref{eq:casimir-action}, the completeness of $\{E_0,\dots,E_{m^2-1}\}$ yields $\sum_{k=0}^{m^2-1} E_k M E_k = \Tr(M)\Id_m$, so
+\[
+\sum_{k=1}^{m^2-1} E_k M E_k \;=\; \Tr(M)\Id_m - \frac{1}{m} M \qquad \forall M \in \C^{m \times m}.
+\]
+Taking $M = \Id_m$ yields $\sum_{k=1}^{m^2-1} E_k^2 = \frac{m^2-1}{m}\Id_m$, so the $j$-th block of $(E_{\mathrm{col}} E_{\mathrm{col}}^\dagger) E_{\mathrm{col}}$ equals $E_j (\sum_k E_k^2) = \frac{m^2-1}{m} E_j$.
+Taking $M = E_j$ (since $\Tr(E_j) = 0$) gives that the $j$-th block of $(E_{\mathrm{col}} E_{\mathrm{col}}^\dagger)^{T_1} E_{\mathrm{col}}$ is $\sum_k E_k E_j E_k = -\frac{1}{m} E_j$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:conj1}: Sharp \texorpdfstring{$(d+1)$}{(d+1)} Unweighted Ceiling}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj1}]
+Any two Hilbert--Schmidt orthonormal bases $\{E_j\}$ and $\{E'_j\}$ of $\Herm_0(\C^d)$ are related by a real orthogonal transformation $E'_j = \sum_l O_{lj} E_l$ ($O \in O(d^2-1)$), under which $\JSLD \mapsto O^T \JSLD O$, $F(M) \mapsto O^T F(M) O$, $Z(X) \mapsto O^T Z(X) O$ (with $X'_j = \sum_l O_{lj} X_l$), and $\mathbb{L} \mapsto (O^T \otimes \Id_d)\mathbb{L}(O \otimes \Id_d)$.
+Because $W = \Id_{d^2-1}$ commutes with every $O \in O(d^2-1)$, all four bounds $\CSLD$, $\CH$, $\CNH$, and $\CMI$ are independent of the choice of orthonormal basis $\{E_j\}$.
+We may therefore work in the eigenbasis of $\rho = \diag(p_1,\dots,p_d)$ ($p_a > 0$, $\sum_{a=1}^d p_a = 1$) and take the canonical Gell-Mann orthonormal basis: the $2\binom{d}{2}$ off-diagonal coherence operators $X_{ab} = \frac{1}{\sqrt{2}}(\ketbra{a}{b}+\ketbra{b}{a})$ and $Y_{ab} = \frac{1}{\sqrt{2}}(-i\ketbra{a}{b}+i\ketbra{b}{a})$ ($1 \le a < b \le d$), together with $d-1$ diagonal traceless orthonormal matrices $\{D_r\}_{r=1}^{d-1}$.
+
+\medskip\noindent\textbf{Part (a): Exact $\CSLD(\rho)$ and $\CH(\rho)$.}
+On the full Hermitian space $\Herm(\C^d) = \Herm_0(\C^d) \oplus \R \Id_d$, consider the positive-definite inner product $\langle A, B\rangle_{\mathcal{L}} := \Tr(A \mathcal{L}_\rho(B))$ and its inverse operator $\mathcal{L}_\rho^{-1}$.
+The SLD Fisher matrix $\JSLD$ is the matrix of $\mathcal{L}_\rho^{-1}$ restricted to $\Herm_0(\C^d)$ in the orthonormal basis $\{E_j\}$.
+By the block-matrix inverse (Schur complement) formula applied to the positive operator $\mathcal{L}_\rho$ on $\Herm_0(\C^d) \oplus \R(\Id_d/\sqrt{d})$, the inverse $\JSLD^{-1}$ has entries
+\begin{align*}
+(\JSLD^{-1})_{jk}
+&= \Tr\bigl(E_j \mathcal{L}_\rho(E_k)\bigr) - \frac{\Tr(E_j \rho)\Tr(E_k \rho)}{\Tr(\rho)} \\
+&= \Tr\!\left(\rho \frac{E_j E_k + E_k E_j}{2}\right) - \Tr(\rho E_j)\Tr(\rho E_k).
+\end{align*}
+Summing the diagonal entries over $j = 1,\dots,d^2-1$ using $\sum_{j=1}^{d^2-1} E_j^2 = \frac{d^2-1}{d}\Id_d$ and the identity $\sum_{j=1}^{d^2-1} (\Tr(\rho E_j))^2 = \Tr(\rho^2) - \frac{1}{d}(\Tr\rho)^2$ yields
+\[
+\CSLD(\rho) \;=\; \Tr(\JSLD^{-1}) \;=\; \frac{d^2 - 1}{d} - \left(\Tr(\rho^2) - \frac{1}{d}\right) \;=\; d - \Tr(\rho^2) \;=\; d - \sum_{a=1}^d p_a^2.
+\]
+
+For the Holevo bound $\CH(\rho)$, because $\{E_j\}_{j=1}^{d^2-1}$ spans all of $\Herm_0(\C^d)$, the local unbiasedness conditions $\Tr(E_k X_j) = \delta_{jk}$ and $\Tr(\rho X_j) = 0$ \emph{uniquely} determine the Hermitian operators
+\[
+X_j \;=\; E_j - \Tr(\rho E_j)\Id_d \qquad (j = 1,\dots,d^2-1).
+\]
+There are therefore no free optimization variables in~\eqref{eq:def-CH}.
+The real part gives
+\[
+\Tr(\operatorname{Re} Z(X)) \;=\; \sum_{j=1}^{d^2-1} \Tr(\rho X_j^2) \;=\; \sum_{j=1}^{d^2-1} \Bigl(\Tr(\rho E_j^2) - (\Tr(\rho E_j))^2\Bigr) \;=\; d - \sum_{a=1}^d p_a^2.
+\]
+For the imaginary part, $(\operatorname{Im} Z(X))_{jk} = \frac{1}{2i}\Tr(\rho[X_j, X_k]) = \frac{1}{2i}\Tr(\rho[E_j, E_k])$.
+Because $\rho = \diag(p_1,\dots,p_d)$ is diagonal:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item Every diagonal generator $D_r$ commutes with $\rho$, so $\Tr(\rho[D_r, E_k]) = \Tr([\rho, D_r] E_k) = 0$ for all $k$.
+\item For any $1 \le a < b \le d$, $[X_{ab}, Y_{ab}] = i(\ketbra{a}{a} - \ketbra{b}{b})$, so $(\operatorname{Im} Z)_{X_{ab}, Y_{ab}} = \frac{p_a - p_b}{2}$.
+\item For any two off-diagonal generators $E_j, E_k$ supported on distinct unordered pairs $\{a,b\} \neq \{a',b'\}$, the commutator $[E_j, E_k]$ has identically zero diagonal, so $\Tr(\rho[E_j, E_k]) = 0$.
+\end{itemize}
+Hence $\operatorname{Im} Z(X)$ is block-diagonal, consisting of a $(d-1) \times (d-1)$ zero block and $\binom{d}{2}$ isolated $2 \times 2$ blocks $\begin{pmatrix} 0 & \frac{p_a-p_b}{2} \\ -\frac{p_a-p_b}{2} & 0 \end{pmatrix}$.
+Each $2 \times 2$ block has singular values $\frac{|p_a - p_b|}{2}$ (with multiplicity $2$) and trace norm $|p_a - p_b|$.
+Summing over all pairs $1 \le a < b \le d$ yields~\eqref{eq:t1-exact}.
+
+\medskip\noindent\textbf{Part (b): Unconditional $2$-Design Upper Bound.}
+Let $\{\ket{u_m}\}_{m=1}^N \subset \C^d$ be any finite complex projective $2$-design, with rank-1 POVM $M_m = \frac{d}{N}\ketbra{u_m}{u_m}$.
+Define the affine estimator $\hat{\theta}_j(m) := (d+1)\bra{u_m}E_j\ket{u_m}$~\cite{Scott2006,ZhuEnglert2011}.
+By~\eqref{eq:2design},
+\begin{align*}
+\sum_{m=1}^N \hat{\theta}_j(m) M_m
+&= \frac{d(d+1)}{N} \sum_{m=1}^N \bra{u_m}E_j\ket{u_m} \ketbra{u_m}{u_m} \\
+&= \Tr_1\bigl((\Id_d \otimes \Id_d + \mathbb{F}_d)(E_j \otimes \Id_d)\bigr)
+\;=\; \Tr(E_j)\Id_d + E_j \;=\; E_j.
+\end{align*}
+Hence $\mathbb{E}_\rho[\hat{\theta}_j] = \Tr(\rho E_j) = \theta_j$ globally for every state $\rho$ (so $\hat{\theta}_j(m) - \theta_j$ is locally unbiased at $\rho$).
+Moreover, for every unit vector $\ket{u} \in \C^d$, Parseval's identity in $\Herm(\C^d)$ gives
+\[
+\sum_{j=1}^{d^2-1} \bra{u}E_j\ket{u}^2 \;=\; \Tr\bigl((\ketbra{u}{u})^2\bigr) - \frac{1}{d}\bigl(\Tr\ketbra{u}{u}\bigr)^2 \;=\; 1 - \frac{1}{d},
+\]
+independent of $\ket{u}$.
+Consequently, the total variance of $\hat{\theta}$ at $\rho$ evaluates identically to
+\begin{align*}
+\sum_{j=1}^{d^2-1} \Var_\rho(\hat{\theta}_j)
+&= \sum_{m=1}^N \Tr(\rho M_m) \sum_{j=1}^{d^2-1} (d+1)^2 \bra{u_m}E_j\ket{u_m}^2 - \sum_{j=1}^{d^2-1} \theta_j^2 \\
+&= (d+1)^2 \left(1 - \frac{1}{d}\right) - \left(\Tr(\rho^2) - \frac{1}{d}\right) \\
+&= \frac{(d+1)^2(d-1) + 1}{d} - \Tr(\rho^2) \;=\; d^2 + d - 1 - \sum_{a=1}^d p_a^2.
+\end{align*}
+By the classical Cram\'er--Rao inequality for the POVM $M$ and~\eqref{eq:hierarchy}, $\CNH(\rho) \le \CMI(\rho) \le \sum_j \Var_\rho(\hat{\theta}_j) = d^2 + d - 1 - \sum_{a=1}^d p_a^2$, establishing~\eqref{eq:t1-2des}.
+
+\medskip\noindent\textbf{Part (c): Spectral Stability Identity and Unique Saturation at $\rho = \Id_d/d$.}
+Subtracting~\eqref{eq:t1-2des} from $(d+1)\CH(\rho)$ in~\eqref{eq:t1-exact} gives
+\[
+(d+1)\CH(\rho) - \Bigl(d^2 + d - 1 - \sum_{a=1}^d p_a^2\Bigr)
+\;=\; 1 - d\sum_{a=1}^d p_a^2 + (d+1)\sum_{1 \le a < b \le d} |p_a - p_b|.
+\]
+By Lagrange's identity, since $\sum_{a=1}^d p_a = 1$,
+\[
+d\sum_{a=1}^d p_a^2 - 1 \;=\; d\sum_{a=1}^d p_a^2 - \Bigl(\sum_{a=1}^d p_a\Bigr)^2 \;=\; \sum_{1 \le a < b \le d} (p_a - p_b)^2.
+\]
+Substituting this yields~\eqref{eq:t1-stab}:
+\[
+(d+1)\CH(\rho) - \Bigl(d^2 + d - 1 - \sum_{a=1}^d p_a^2\Bigr) \;=\; \sum_{1 \le a < b \le d} |p_a - p_b|\bigl(d + 1 - |p_a - p_b|\bigr).
+\]
+Because $p_a \in (0,1)$, every pair satisfies $0 \le |p_a - p_b| < 1 < d+1$, so each summand is nonnegative and vanishes if and only if $p_a = p_b$.
+Thus $\CNH(\rho)/\CH(\rho) \le \CMI(\rho)/\CH(\rho) \le d+1$, with $\CMI(\rho)/\CH(\rho) < d+1$ (and hence also $\CNH(\rho)/\CH(\rho) < d+1$) strictly whenever $\rho \neq \Id_d/d$.
+
+Finally, at $\rho_m = \Id_d/d$, the locally unbiased operators are uniquely $X_j = E_j$, $\CH(\Id_d/d) = (d^2-1)/d$, and $Q = \frac{1}{d} E_{\mathrm{col}} E_{\mathrm{col}}^\dagger$.
+Setting $D := \Id_{(d^2-1)d} + E_{\mathrm{col}} E_{\mathrm{col}}^\dagger - (E_{\mathrm{col}} E_{\mathrm{col}}^\dagger)^{T_1}$, we have $\frac{1}{2}(D + D^{T_1}) = \Id_{(d^2-1)d}$, and $D \succeq 0$ immediately by Lemma~\ref{lem:index-swap} since $\Id - (E_{\mathrm{col}} E_{\mathrm{col}}^\dagger)^{T_1} \succeq 0$ and $E_{\mathrm{col}} E_{\mathrm{col}}^\dagger \succeq 0$.
+Using~\eqref{eq:casimir-action}, the dual objective~\eqref{eq:nh-dual} evaluates to
+\begin{align*}
+\Tr(D Q) &= \frac{1}{d}\Tr\bigl(E_{\mathrm{col}}^\dagger D E_{\mathrm{col}}\bigr)
+\;=\; \frac{1}{d}\Bigl(1 + \frac{d^2 - 1}{d} + \frac{1}{d}\Bigr)\Tr(E_{\mathrm{col}}^\dagger E_{\mathrm{col}}) \\
+&= (d + 1)\,\frac{d^2 - 1}{d} \;=\; (d + 1)\CH(\Id_d/d).
+\end{align*}
+Hence $(d+1)\CH(\Id_d/d) \le \CNH(\Id_d/d) \le \CMI(\Id_d/d) \le (d+1)\CH(\Id_d/d)$, completing the proof.
+\end{proof}
+
+\begin{remark}[Rank-Deficient Boundary States]\label{rem:boundary}
+Theorem~\ref{thm:conj1} is stated for full-rank states $\rho > 0$ because at rank-deficient boundary states the affine parametrization $\rho_\theta = \Id_d/d + \sum_j \theta_j E_j$ exits the positive-semidefinite cone along directions supported on $\ker(\rho)$ and the standard SLD/Holevo local estimation theory requires support-restricted modifications.
+Nevertheless, along any sequence of full-rank states $\rho^{(n)} \to \rho_{\mathrm{bdry}}$ approaching a boundary state (in particular a pure state, where $p = (1,0,\dots,0)$), the right-hand side of~\eqref{eq:t1-stab} converges to $(d-1)d > 0$ and the ratio of the $2$-design MSE to $\CH$ converges to $\frac{d^2+d-2}{2(d-1)} = \frac{d+2}{2} < d+1$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:universal}: Universal \texorpdfstring{$(2d-1)$}{(2d-1)} Loewner Hierarchy}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal}]
+Let $\rho = \sum_{a=1}^d p_a \ketbra{a}{a}$ ($p_a > 0$) be a spectral decomposition of $\rho$.
+
+\medskip\noindent\textbf{Part (a): Completeness and Universal Loewner Inequality.}
+Define the $d(2d-1)$ rank-1 positive operators of $M_{\mathrm{EP}}(\rho)$ as follows:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item $d$ eigenbasis outcomes $M_a := \frac{1}{2d-1}\ketbra{a}{a}$ ($1 \le a \le d$);
+\item for each pair $1 \le a < b \le d$, four two-level coherence outcomes
+\[
+M_{ab, \pm}^{(X)} := \frac{1}{2d-1}\ketbra{\pm_{ab}}{\pm_{ab}}, \qquad
+M_{ab, \pm}^{(Y)} := \frac{1}{2d-1}\ketbra{\pm i_{ab}}{\pm i_{ab}},
+\]
+where $\ket{\pm_{ab}} = \frac{1}{\sqrt{2}}(\ket{a} \pm \ket{b})$ and $\ket{\pm i_{ab}} = \frac{1}{\sqrt{2}}(\ket{a} \pm i\ket{b})$.
+\end{itemize}
+For every pair $a < b$, we have $\ketbra{+_{ab}}{+_{ab}} + \ketbra{-_{ab}}{-_{ab}} = \ketbra{a}{a} + \ketbra{b}{b}$ and $\ketbra{+i_{ab}}{+i_{ab}} + \ketbra{-i_{ab}}{-i_{ab}} = \ketbra{a}{a} + \ketbra{b}{b}$.
+Summing over all $d$ diagonal outcomes and all $\binom{d}{2}$ pairs, each $\ketbra{a}{a}$ appears once in the eigenbasis and twice in each of the $d-1$ pairs containing $a$, so
+\[
+\sum M_{\mathrm{EP}}(\rho) \;=\; \frac{1 + 2(d - 1)}{2d - 1} \sum_{a=1}^d \ketbra{a}{a} \;=\; \Id_d.
+\]
+The total number of outcomes is $d + 4\binom{d}{2} = d + 2d(d-1) = d(2d-1)$.
+
+To prove the Loewner matrix inequality~\eqref{eq:t2-loewner}, let $c \in \R^p$ be arbitrary and set $H := \sum_{j=1}^p c_j E_j \in \Herm_0(\C^d)$.
+Write the entries of $H$ in the eigenbasis of $\rho$ as $H_{aa} \in \R$ and $H_{ab} = r_{ab} - i s_{ab}$ ($r_{ab}, s_{ab} \in \R$, $1 \le a < b \le d$).
+The SLD quadratic form evaluates exactly to
+\begin{equation}\label{eq:t2-sld-quad}
+c^T \JSLD(\rho) c \;=\; \Tr\bigl(H \mathcal{L}_\rho^{-1}(H)\bigr) \;=\; \sum_{a=1}^d \frac{H_{aa}^2}{p_a} + \sum_{1 \le a < b \le d} \frac{4(r_{ab}^2 + s_{ab}^2)}{p_a + p_b}.
+\end{equation}
+On the other hand, compute the classical Fisher quadratic form $c^T F(M_{\mathrm{EP}}(\rho)) c = \sum_m \frac{(\Tr(H M_m))^2}{\Tr(\rho M_m)}$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item The $d$ eigenbasis outcomes have $\Tr(\rho M_a) = \frac{p_a}{2d-1}$ and $\Tr(H M_a) = \frac{H_{aa}}{2d-1}$, contributing $\frac{1}{2d-1} \sum_{a=1}^d \frac{H_{aa}^2}{p_a}$.
+\item For each pair $a < b$, the $X$-coherence outcomes $M_{ab,\pm}^{(X)}$ have $\Tr(\rho M_{ab,\pm}^{(X)}) = \frac{p_a + p_b}{2(2d-1)}$ and $\Tr(H M_{ab,\pm}^{(X)}) = \frac{1}{2d-1}\bigl(\frac{H_{aa}+H_{bb}}{2} \pm r_{ab}\bigr)$.
+Using the elementary identity $(u + v)^2 + (u - v)^2 = 2u^2 + 2v^2 \ge 2v^2$, their combined contribution is
+\begin{align*}
+\frac{1}{2d-1}\,\frac{\bigl(\frac{H_{aa}+H_{bb}}{2} + r_{ab}\bigr)^2 + \bigl(\frac{H_{aa}+H_{bb}}{2} - r_{ab}\bigr)^2}{(p_a + p_b)/2}
+&= \frac{1}{2d-1}\left(\frac{(H_{aa}+H_{bb})^2}{p_a+p_b} + \frac{4 r_{ab}^2}{p_a+p_b}\right) \\
+&\ge \frac{1}{2d-1}\,\frac{4 r_{ab}^2}{p_a+p_b}.
+\end{align*}
+\item Identically, $\Tr(H M_{ab,\pm}^{(Y)}) = \frac{1}{2d-1}\bigl(\frac{H_{aa}+H_{bb}}{2} \pm s_{ab}\bigr)$ with $\Tr(\rho M_{ab,\pm}^{(Y)}) = \frac{p_a+p_b}{2(2d-1)}$, contributing at least $\frac{1}{2d-1}\,\frac{4 s_{ab}^2}{p_a+p_b}$.
+\end{enumerate}
+Summing all three nonnegative contributions and comparing with~\eqref{eq:t2-sld-quad} gives
+\[
+c^T F\bigl(M_{\mathrm{EP}}(\rho)\bigr) c \;\ge\; \frac{1}{2d-1}\, c^T \JSLD(\rho) c \qquad \forall c \in \R^p,
+\]
+which is~\eqref{eq:t2-loewner}.
+
+\medskip\noindent\textbf{Part (b): Universal Ratio Ceiling $\min(p, 2d-1)$.}
+Since $F(M_{\mathrm{EP}}(\rho)) \succeq \frac{1}{2d-1}\JSLD(\rho) \succ 0$ and matrix inversion is operator-antitone on positive-definite matrices, $F(M_{\mathrm{EP}}(\rho))^{-1} \preceq (2d-1)\JSLD(\rho)^{-1}$.
+Multiplying by $W \succ 0$ and taking the trace gives
+\[
+\CMI(\rho,W) \;\le\; \Tr\bigl(W F(M_{\mathrm{EP}}(\rho))^{-1}\bigr) \;\le\; (2d-1)\Tr\bigl(W \JSLD(\rho)^{-1}\bigr) \;=\; (2d-1)\CSLD(\rho,W).
+\]
+
+To verify the complementary separate-SLD bound $\CMI(\rho,W) \le p\,\CSLD(\rho,W)$ cleanly for arbitrary $W \succ 0$ and non-diagonal $\JSLD$, set $\widetilde{W} := \JSLD^{-1/2} W \JSLD^{-1/2} \succ 0$ and choose a real orthogonal matrix $O \in O(p)$ diagonalizing $\widetilde{W} = O \diag(\lambda_1,\dots,\lambda_p) O^T$ with $\lambda_j > 0$ and $\sum_{j=1}^p \lambda_j = \Tr(\widetilde{W}) = \CSLD(\rho,W)$.
+Changing coordinates to $\tilde{\theta} = O^T \JSLD^{1/2} \theta$ transforms the SLD operators to orthonormal Hermitian operators $\widetilde{L}_j$ satisfying $\Tr(\rho \frac{\widetilde{L}_j \widetilde{L}_k + \widetilde{L}_k \widetilde{L}_j}{2}) = \delta_{jk}$ and $\Tr(\tilde{E}_k \widetilde{L}_j) = \delta_{jk}$.
+For each $j \in \{1,\dots,p\}$, let $P^{(j)} = \{\Pi^{(j)}_r\}$ be the spectral projective measurement of $\widetilde{L}_j = \sum_r \xi^{(j)}_r \Pi^{(j)}_r$.
+Form the randomized single-copy POVM $M_{\mathrm{rand}} = \{q_j \Pi^{(j)}_r\}_{j,r}$ with mixing probabilities $q_j := \frac{\sqrt{\lambda_j}}{\sum_{l=1}^p \sqrt{\lambda_l}} > 0$.
+Define the decoupled estimator $\hat{\tilde{\theta}}_k(j, r) := \frac{\delta_{jk}}{q_j} \xi^{(j)}_r$.
+Then $\sum_{j,r} \hat{\tilde{\theta}}_k(j,r) q_j \Pi^{(j)}_r = \widetilde{L}_k$, which satisfies $\Tr(\rho \widetilde{L}_k) = 0$ and $\Tr(\tilde{E}_l \widetilde{L}_k) = \delta_{kl}$ (exact local unbiasedness).
+Its variance for parameter $\tilde{\theta}_k$ is $\sum_r q_k \bigl(\frac{\xi^{(k)}_r}{q_k}\bigr)^2 \Tr(\rho \Pi^{(k)}_r) = \frac{1}{q_k}\Tr(\rho \widetilde{L}_k^2) = \frac{1}{q_k}$, so the weighted MSE of $(M_{\mathrm{rand}}, \hat{\tilde{\theta}})$ is
+\[
+\sum_{k=1}^p \frac{\lambda_k}{q_k} \;=\; \Bigl(\sum_{k=1}^p \sqrt{\lambda_k}\Bigr)^2 \;\le\; p \sum_{k=1}^p \lambda_k \;=\; p\,\CSLD(\rho,W),
+\]
+by Cauchy--Schwarz. Combining both bounds with~\eqref{eq:hierarchy} yields~\eqref{eq:t2-bound}.
+
+\medskip\noindent\textbf{Part (c): Sharpness.}
+For $d = 2$, $2d-1 = 3 = d+1$, attained identically at $\rho = \Id_2/2$ in full qubit tomography by Theorem~\ref{thm:conj1}.
+For every $d \ge 3$, Theorem~\ref{thm:twoblock}(b)(i) below with $d_1 = d-2$, $d_2 = 2$ proves $\lim_{p_2 \to 0^+} \CMI/\CSLD = 2(d-2) + 3 = 2d - 1$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:twoblock}: Two-Block Sandwich and Refutation of Weighted \texorpdfstring{$\rho_m$}{rho\_m}-Dominance}
+
+We first prove the $U(d_1) \times SU(d_2)$ symmetry reduction of the two-block model $(\rho(p_1,p_2), W_{U,V})$, which applies to both the Holevo bound $\CH$ and the Nagaoka--Hayashi bound $\CNH$.
+
+\begin{lemma}[$U(d_1) \times SU(d_2)$ Schur Twirl]\label{lem:twirl}
+For the two-block model $(\rho(p_1,p_2), W_{U,V})$ with $d_1 \ge 1$, $d_2 \ge 2$, and $p_1, p_2, U, V > 0$, both $\CH(\rho, W_{U,V})$ in~\eqref{eq:def-CH} and $\CNH(\rho, W_{U,V})$ in~\eqref{eq:def-CNH} admit a minimizer at the canonical locally unbiased operators $X_j^* = E_j$ ($j = 1,\dots,p$).
+\end{lemma}
+
+\begin{proof}
+Let $G := U(d_1) \times SU(d_2)$ act unitarily on $\C^d = V_1 \oplus V_2$ via $g = u_1 \oplus u_2$.
+Clearly $g \rho g^\dagger = \rho$.
+Conjugation $H \mapsto g H g^\dagger$ preserves both subspaces $\mathcal{V}_A := \operatorname{span}_\R(\mathcal{E}_A)$ and $\mathcal{V}_B := \operatorname{span}_\R(\mathcal{E}_B)$, inducing a real orthogonal representation $g \mapsto O(g) = O_A(g) \oplus O_B(g) \in O(p_A) \times O(p_B)$ defined by
+\[
+g E_j g^\dagger \;=\; \sum_{l=1}^p O_{lj}(g) E_l,
+\]
+which commutes with $W_{U,V} = w_A \Id_{p_A} \oplus w_B \Id_{p_B}$.
+
+Given any feasible pair $(X, \mathbb{L})$ for~\eqref{eq:def-CNH} and any $g \in G$, define
+\[
+X^{(g)}_j := \sum_{l=1}^p O_{lj}(g)\, g^\dagger X_l g, \qquad
+\mathbb{L}^{(g)} := \bigl(O(g)^T \otimes g^\dagger\bigr) \mathbb{L} \bigl(O(g) \otimes g\bigr).
+\]
+Check every feasibility condition:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item $\Tr(\rho X^{(g)}_j) = \sum_l O_{lj}(g) \Tr(g\rho g^\dagger X_l) = 0$;
+\item $\Tr(E_k X^{(g)}_j) = \sum_l O_{lj}(g) \Tr(g E_k g^\dagger X_l) = \sum_{l,m} O_{lj}(g) O_{mk}(g) \Tr(E_m X_l) = \sum_l O_{lj}(g) O_{lk}(g) = \bigl(O(g)^T O(g)\bigr)_{jk} = \delta_{jk}$;
+\item because $O(g)$ is real orthogonal, $(\mathbb{L}^{(g)})^{T_1} = \mathbb{L}^{(g)}$, $\mathbb{L}^{(g)} \succeq X^{(g)}_{\mathrm{col}} (X^{(g)}_{\mathrm{col}})^\dagger$ (since $X^{(g)}_{\mathrm{col}} = (O(g)^T \otimes g^\dagger) X_{\mathrm{col}} g$), and $\Tr[(W_{U,V}\otimes \rho)\mathbb{L}^{(g)}] = \Tr[(O(g) W_{U,V} O(g)^T \otimes g\rho g^\dagger)\mathbb{L}] = \Tr[(W_{U,V}\otimes \rho)\mathbb{L}]$.
+\end{itemize}
+Averaging over the normalized Haar measure $dg$ on the compact group $G$, the Schur complement characterization $\begin{pmatrix}\mathbb{L}^{(g)} & X^{(g)}_{\mathrm{col}} \\ (X^{(g)}_{\mathrm{col}})^\dagger & \Id_d\end{pmatrix} \succeq 0$ is preserved under convex averaging, yielding a $G$-equivariant feasible pair $(\bar{X}, \bar{\mathbb{L}})$ with the same objective value and $\bar{X}_j = \int_G X^{(g)}_j\,dg$.
+
+We show $\bar{X}_j = E_j$ for all $j = 1,\dots,p$.
+Decompose $\Herm(\C^d) = \mathcal{V}_A \oplus \mathcal{V}_B \oplus \mathcal{V}_\perp$, where $\mathcal{V}_\perp = \Herm(V_1) \oplus \R P_2$.
+Consider first the subgroup $U(1) = \{e^{i\phi} P_1 \oplus P_2 : \phi \in [0,2\pi)\} \subset G$: it acts trivially on $\mathcal{V}_B \oplus \mathcal{V}_\perp$, while rotating each pair $(X_{ab}, Y_{ab})$ by angle $\phi$ (having zero fixed vectors in $\mathcal{V}_A$).
+By $U(1)$-equivariance, $\bar{X}_j \in \mathcal{V}_A$ for all $j \in A$ and $\bar{X}_k \in \mathcal{V}_B \oplus \mathcal{V}_\perp$ for all $k \in B$.
+Next, under $\{I_{d_1} \oplus u_2 : u_2 \in SU(d_2)\} \subset G$, the space $\mathcal{V}_B \cong \mathfrak{su}(d_2)$ is an irreducible non-trivial real representation (since $d_2 \ge 2$), whereas $\mathcal{V}_\perp$ is trivial; hence $\bar{X}_k$ has zero component in $\mathcal{V}_\perp$ for all $k \in B$.
+Since $\Tr(E_l \bar{X}_j) = \delta_{jl}$ and $\{E_l\}$ is an orthonormal basis of $\mathcal{V}_A \oplus \mathcal{V}_B$, it follows that $\bar{X}_j = E_j$ for all $j = 1,\dots,p$.
+
+For the Holevo bound $\CH(\rho, W_{U,V})$, we use the exact convex SDP formulation in~\eqref{eq:def-CH} over pairs $(X, V)$ with $V \in \Sym(\R^p)$ and $V \succeq Z(X)$.
+Writing $Z(X) = \Phi(X)^\dagger \Phi(X)$ where $\Phi(X) \in \C^{d^2 \times p}$ has $j$-th column $\mathrm{vec}(X_j \rho^{1/2})$ (so $(\Phi(X)^\dagger \Phi(X))_{jk} = \Tr(\rho^{1/2} X_j X_k \rho^{1/2}) = \Tr(\rho X_j X_k) = Z(X)_{jk}$), the constraint $V \succeq Z(X)$ is equivalent to the linear matrix inequality $\begin{pmatrix} V & \Phi(X)^\dagger \\ \Phi(X) & \Id_{d^2} \end{pmatrix} \succeq 0$, which is jointly convex in $(X, V)$.
+Under $g \in G$, setting $V^{(g)} := O(g)^T V O(g) \in \Sym(\R^p)$ satisfies $Z(X^{(g)}) = O(g)^T Z(X) O(g) \preceq V^{(g)}$ and $\Tr(W_{U,V} V^{(g)}) = \Tr(W_{U,V} V)$.
+Haar averaging over $G$ yields a feasible pair $(\bar{X}, \bar{V})$ with $\bar{X}_j = E_j$ and the same objective value.
+Finally, since $W_{U,V} \otimes \rho \succ 0$ and $W_{U,V} \succ 0$, the feasible sublevel sets of~\eqref{eq:def-CH} and~\eqref{eq:def-CNH} are compact and nonempty, so both infima are attained at $X_j^* = E_j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twoblock}]
+\textbf{Part (a): Exact $\CSLD$ and $\CH$.}
+For $\rho = p_1 P_1 + p_2 P_2$, we have $\mathcal{L}_\rho^{-1}(E_j) = \frac{2}{p_1+p_2} E_j$ for $j \in A$ and $\mathcal{L}_\rho^{-1}(E_k) = \frac{1}{p_2} E_k$ for $k \in B$.
+Hence $\JSLD = J_A \Id_{p_A} \oplus J_B \Id_{p_B}$ with $J_A = \frac{2}{p_1+p_2}$ and $J_B = \frac{1}{p_2}$.
+Substituting~\eqref{eq:two-block-weights} gives
+\[
+\CSLD(\rho, W_{U,V}) \;=\; \frac{p_A w_A}{J_A} + \frac{p_B w_B}{J_B}
+\;=\; \frac{2 d_1 d_2 U}{d_1 d_2 (p_1+p_2)} \cdot \frac{p_1+p_2}{2} + \frac{(d_2^2-1)V}{p_2(d_2^2-1)} \cdot p_2 \;=\; U + V.
+\]
+By Lemma~\ref{lem:twirl}, $\CH$ is evaluated at $X_j = E_j$.
+Its real part equals $\Tr(W_{U,V} \operatorname{Re} Z) = \CSLD = U + V$.
+For $\operatorname{Im} Z$, every $E_k \in \mathcal{E}_B$ commutes with $\rho$, so the $B$ rows and columns vanish, while $\mathcal{E}_A$ decomposes into $d_1 d_2$ isolated $2 \times 2$ blocks $(X_{ab}, Y_{ab})$ each with off-diagonal entry $\pm \frac{p_1 - p_2}{2}$ and trace norm $|p_1 - p_2|$.
+Thus $\|W_{U,V}^{1/2}\operatorname{Im} Z\, W_{U,V}^{1/2}\|_1 = d_1 d_2 w_A |p_1 - p_2| = \frac{|p_1 - p_2|}{p_1 + p_2} U$, and adding $U + V$ gives
+\[
+\CH(\rho, W_{U,V}) \;=\; \left(1 + \frac{|p_1 - p_2|}{p_1 + p_2}\right) U + V \;=\; \frac{2\max(p_1,p_2)}{p_1 + p_2}\, U + V.
+\]
+
+\medskip\noindent\textbf{Part (b): Exact Finite-Spectrum Two-Sided Sandwich for $\CMI$.}
+We prove the lower and upper bounds in~\eqref{eq:t3-sandwich} separately.
+
+\emph{Lower bound.} Let $M = \{M_m\}$ be any single-copy POVM with $F(M) \succ 0$.
+Decomposing each $M_m$ into its rank-1 spectral components can only increase $F(M)$ in the Loewner order (by convexity of $(x,y) \mapsto x x^T / y$), so we may assume without loss of generality that $M_m = c_m \ketbra{u_m}{u_m}$ with $c_m > 0$, $\|u_m\| = 1$, and $\sum_m c_m \ketbra{u_m}{u_m} = \Id_d$.
+Set $r_{1,m} := \|P_1 u_m\|^2$ and $r_{2,m} := \|P_2 u_m\|^2$, so $r_{1,m} + r_{2,m} = 1$, $q_m := \Tr(\rho M_m) = c_m(p_1 r_{1,m} + p_2 r_{2,m})$, and $\sum_m c_m r_{2,m} = \Tr(P_2 \sum_m M_m) = d_2$.
+
+Define the SLD-normalized Fisher matrix $\widetilde{F} := \JSLD^{-1/2} F(M) \JSLD^{-1/2} = \begin{pmatrix}\widetilde{F}_{AA} & \widetilde{F}_{AB} \\ \widetilde{F}_{BA} & \widetilde{F}_{BB}\end{pmatrix}$.
+For each outcome $m$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item On Block $A$, $\sum_{j \in A} (\Tr(E_j M_m))^2 = c_m^2 \sum_{a \in V_1, b \in V_2} \bigl(2(\operatorname{Re}(u_{m,a}^* u_{m,b}))^2 + 2(\operatorname{Im}(u_{m,a}^* u_{m,b}))^2\bigr) = 2 c_m^2 r_{1,m} r_{2,m}$.
+Multiplying by $J_A^{-1}/q_m = \frac{p_1+p_2}{2 c_m(p_1 r_{1,m} + p_2 r_{2,m})}$ gives
+\[
+\Tr(\widetilde{F}_{AA}) \;=\; \sum_m \frac{(p_1+p_2) c_m r_{1,m} r_{2,m}}{p_1 r_{1,m} + p_2 r_{2,m}}.
+\]
+\item On Block $B$, Parseval's identity in $\Herm(V_2)$ gives $\sum_{k \in B} (\bra{P_2 u_m}E_k\ket{P_2 u_m})^2 = r_{2,m}^2 - \frac{r_{2,m}^2}{d_2} = \frac{d_2-1}{d_2} r_{2,m}^2$.
+Multiplying by $J_B^{-1}/q_m = \frac{p_2}{c_m(p_1 r_{1,m} + p_2 r_{2,m})}$ gives
+\[
+\Tr(\widetilde{F}_{BB}) \;=\; \frac{d_2 - 1}{d_2} \sum_m \frac{p_2 c_m r_{2,m}^2}{p_1 r_{1,m} + p_2 r_{2,m}}.
+\]
+\end{itemize}
+Combining both traces yields the exact finite-spectrum trade-off identity
+\begin{equation}\label{eq:t3-tradeoff}
+\begin{aligned}
+\frac{1}{d_2}\Tr(\widetilde{F}_{AA}) + \frac{1}{d_2 - 1}\Tr(\widetilde{F}_{BB})
+&= \frac{1}{d_2} \sum_m c_m r_{2,m}\,\frac{(p_1+p_2) r_{1,m} + p_2 r_{2,m}}{p_1 r_{1,m} + p_2 r_{2,m}} \\
+&\le \left(1 + \frac{p_2}{p_1}\right)\frac{1}{d_2}\sum_m c_m r_{2,m}
+\;=\; 1 + \frac{p_2}{p_1},
+\end{aligned}
+\end{equation}
+where we used the elementary algebraic identity
+\[
+p_1\bigl((p_1+p_2)r_1 + p_2 r_2\bigr) + p_2^2 r_2 \;=\; (p_1+p_2)(p_1 r_1 + p_2 r_2) \qquad (r_1, r_2 \ge 0).
+\]
+Now, since $\widetilde{F} \succ 0$, Schur complement positivity implies $(\widetilde{F}^{-1})_{AA} = (\widetilde{F}_{AA} - \widetilde{F}_{AB}\widetilde{F}_{BB}^{-1}\widetilde{F}_{BA})^{-1} \succeq \widetilde{F}_{AA}^{-1}$ and $(\widetilde{F}^{-1})_{BB} \succeq \widetilde{F}_{BB}^{-1}$.
+By Cauchy--Schwarz on the positive eigenvalues of $\widetilde{F}_{AA}$ ($p_A = 2d_1 d_2$) and $\widetilde{F}_{BB}$ ($p_B = d_2^2 - 1$), we obtain $\Tr(\widetilde{F}_{AA}^{-1}) \ge p_A^2 / \Tr(\widetilde{F}_{AA})$ and $\Tr(\widetilde{F}_{BB}^{-1}) \ge p_B^2 / \Tr(\widetilde{F}_{BB})$.
+Setting $x := \frac{1}{d_2}\Tr(\widetilde{F}_{AA}) > 0$ and $y := \frac{1}{d_2-1}\Tr(\widetilde{F}_{BB}) > 0$ (so $x + y \le 1 + p_2/p_1$), we get
+\begin{align*}
+\Tr\bigl(W_{U,V} F(M)^{-1}\bigr)
+&= \frac{U}{2d_1 d_2}\Tr\bigl((\widetilde{F}^{-1})_{AA}\bigr) + \frac{V}{d_2^2 - 1}\Tr\bigl((\widetilde{F}^{-1})_{BB}\bigr) \\
+&\ge \frac{2 d_1 U}{x} + \frac{(d_2 + 1) V}{y}
+\;\ge\; \frac{\bigl(\sqrt{2d_1 U} + \sqrt{(d_2+1)V}\bigr)^2}{x + y} \\
+&\ge \frac{\bigl(\sqrt{2d_1 U} + \sqrt{(d_2+1)V}\bigr)^2}{1 + p_2/p_1},
+\end{align*}
+where the second inequality is the two-term Cauchy--Schwarz (Titu--Engel) inequality.
+Taking the infimum over $M$ establishes the lower bound in~\eqref{eq:t3-sandwich}.
+
+\emph{Upper bound (explicit achievability POVM $M_w$).}
+Fix any $w \in (0,1)$, and set $r_1 := \frac{d_1}{d_1 + d_2 w}$, $r_2 := \frac{d_2 w}{d_1 + d_2 w}$ ($r_1 + r_2 = 1$), and $c_A := \frac{d_1 + d_2 w}{4 d_1 d_2}$.
+Construct a finite-outcome POVM $M_w = M^{(1)} \cup M^{(2)}$ as follows:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item $M^{(1)}$ consists of $4 d_1 d_2$ rank-1 elements $c_A \ketbra{u_{a,b,s,\pm}}{u_{a,b,s,\pm}}$ ($a \in V_1$, $b \in V_2$, $s \in \{0,1\}$, $\pm \in \{+,-\}$) with $\ket{u_{a,b,s,\pm}} := \sqrt{r_1}\ket{a} \pm i^s \sqrt{r_2}\ket{b}$.
+Summing over $s,\pm$ cancels all cross-terms and gives $\sum_{a,b,s,\pm} c_A \ketbra{u_{a,b,s,\pm}}{u_{a,b,s,\pm}} = 4 c_A (d_2 r_1 P_1 + d_1 r_2 P_2) = P_1 + w P_2$.
+\item $M^{(2)}$ consists of $(1-w)\frac{d_2}{N}\ketbra{v_m}{v_m}$ ($m=1,\dots,N$), where $\{\ket{v_m}\}_{m=1}^N \subset V_2$ is any finite complex projective $2$-design on $V_2$, summing to $(1-w)P_2$.
+\end{itemize}
+Thus $\sum M_w = P_1 + w P_2 + (1-w)P_2 = \Id_d$.
+For every $(a,b,s)$, the outcomes $\pm$ have equal probability $q^{(1)} = c_A(p_1 r_1 + p_2 r_2)$, identical expectations $\bra{u_{a,b,s,\pm}}E_k\ket{u_{a,b,s,\pm}}$ for all $k \in B$, and opposite expectations $\pm \sqrt{2 r_1 r_2}$ for the matching generator ($X_{ab}$ if $s=0$, $Y_{ab}$ if $s=1$) and $0$ for all other $j \in A$.
+Hence the cross-block Fisher matrix $F(M_w)_{AB} = 0$ vanishes identically, while:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item $F(M_w)_{AA} = F^{(1)}_{AA} = \frac{4 c_A r_1 r_2}{p_1 r_1 + p_2 r_2}\Id_{p_A} = \frac{w}{d_1(p_1 + p_2 \frac{d_2 w}{d_1})}\Id_{p_A}$;
+\item $F(M_w)_{BB} = F^{(1)}_{BB} + F^{(2)}_{BB} \succeq F^{(2)}_{BB} = \frac{1-w}{p_2(d_2+1)}\Id_{p_B}$ by~\eqref{eq:2design} on $V_2$.
+\end{itemize}
+Therefore,
+\begin{align*}
+\CMI(\rho, W_{U,V}) \;\le\; \Tr\bigl(W_{U,V} F(M_w)^{-1}\bigr)
+&\le \frac{2 d_1 U}{w}\cdot \frac{p_1 + p_2 \frac{d_2 w}{d_1}}{p_1 + p_2} + \frac{(d_2+1)V}{1-w} \\
+&= \frac{p_1}{p_1+p_2}\frac{2d_1 U}{w} + \frac{(d_2+1)V}{1-w} + \frac{2 d_2 p_2}{p_1+p_2} U.
+\end{align*}
+Choosing $w^* := \frac{\sqrt{2d_1 U}}{\sqrt{2d_1 U} + \sqrt{(d_2+1)V}} \in (0,1)$ and bounding $\frac{p_1}{p_1+p_2} < 1$ yields the upper bound in~\eqref{eq:t3-sandwich}.
+Items (i) and (ii) follow directly from Cauchy--Schwarz:
+\begin{align*}
+\max_{U,V>0}\frac{\bigl(\sqrt{2d_1 U}+\sqrt{(d_2+1)V}\bigr)^2}{U+V} &= 2d_1 + d_2 + 1, \\
+\max_{U,V>0}\frac{\bigl(\sqrt{2d_1 U}+\sqrt{(d_2+1)V}\bigr)^2}{2U+V} &= \frac{2d_1}{2} + (d_2+1) = d + 1.
+\end{align*}
+
+\medskip\noindent\textbf{Part (c): Full-Rank Refutation of Weighted $\rho_m$-Dominance for Every $d \ge 3$.}
+Fix $d \ge 3$, set $d_1 = d - 2 \ge 1$, $d_2 = 2$, and extend $\mathcal{E}_A \cup \mathcal{E}_B$ to a full orthonormal basis of $\Herm_0(\C^d)$ by adjoining an orthonormal basis $\mathcal{E}_C$ of $\Herm_0(V_1)$ ($d_1^2 - 1$ elements) and the single diagonal operator $E_0 := \sqrt{\frac{2 d_1}{d}}\bigl(\frac{1}{d_1}P_1 - \frac{1}{2}P_2\bigr)$, giving $p_\perp = d_1^2$ additional parameters.
+For any fixed $U, V > 0$, $\epsilon \in (0, \frac{1}{4})$, $p_1 = \frac{1 - 2\epsilon}{d_1}$, and $\delta > 0$, consider the full-rank weight matrix $W_\delta := W_{U,V} \oplus \delta \Id_{d_1^2} \succ 0$, where $w_A = \frac{U}{2 d_1(p_1 + \epsilon)}$ and $w_B = \frac{V}{3\epsilon}$.
+
+\emph{Exact limit at $\rho_m = \Id_d/d$.}
+At $\rho_m = \Id_d/d$, every $E_j$ commutes with $\rho_m$, so $\CH(\rho_m, W_\delta) = \CSLD(\rho_m, W_\delta) = \frac{1}{d}(4 d_1 w_A + 3 w_B + d_1^2 \delta) = \frac{3 w_B}{d}\bigl(1 + O(\epsilon + \epsilon\delta)\bigr)$.
+For the upper bound on $\CMI(\rho_m, W_\delta)$, fix any $\eta \in (0,1)$ and form the mixed single-copy POVM $M_\eta$ that with probability $1-\eta$ performs the $7$-outcome qubit-Pauli POVM $M_{\mathrm{Pauli}} := \{\frac{1}{3}\ketbra{\pm_s}{\pm_s}\}_{s \in \{x,y,z\}} \cup \{P_1\}$ on $V_2 \oplus V_1$ (aligned with the chosen orthonormal basis $\mathcal{E}_B$ of $\Herm_0(V_2)$ via $SU(2)$ conjugation, since $SU(2)/\{\pm\Id\} \cong SO(3)$) and with probability $\eta$ performs a full $d$-dimensional complex projective $2$-design $M_{\mathrm{2d}}$.
+For $M_{\mathrm{Pauli}}$, every outcome $\ket{\pm_s}$ has probability $\frac{1}{3d}$, $\bra{\pm_s} E_k \ket{\pm_s} = \pm \frac{1}{\sqrt{2}}$ for the matching $k \in B$ (zero for other $k' \in B$, $j \in A$, and $c \in C$), and $\bra{\pm_s} E_0 \ket{\pm_s} = -\sqrt{\frac{d_1}{2d}}$ (independent of $\pm$); hence $F(M_{\mathrm{Pauli}})$ has zero cross terms between $B$ and $E_0$, and $F(M_{\mathrm{Pauli}}) \succeq \frac{d}{3}\Id_3 \oplus 0$.
+Since $F(M_{\mathrm{2d}}) = \frac{d}{d+1}\Id_{d^2-1}$, we have $F(M_\eta) \succeq \bigl(\frac{1-\eta}{3}d\bigr)\Id_3 \oplus \bigl(\frac{\eta}{d+1}d\bigr)\Id_{d^2-4}$, giving
+\begin{align*}
+\CMI(\rho_m, W_\delta)
+&\le \min_{\eta \in (0,1)}\left(\frac{1}{1-\eta}\frac{9 w_B}{d} + \frac{1}{\eta}\frac{(d+1)(4 d_1 w_A + d_1^2 \delta)}{d}\right) \\
+&= \left(\sqrt{\frac{9 w_B}{d}} + \sqrt{\frac{(d+1)(4 d_1 w_A + d_1^2 \delta)}{d}}\right)^2.
+\end{align*}
+Dividing by $\CH(\rho_m, W_\delta) \ge \frac{3 w_B}{d}$ and noting $w_A/w_B = O(\epsilon)$ and $\delta/w_B = 3\epsilon\delta/V \to 0$ yields $\limsup_{\epsilon,\delta \to 0^+} \CMI(\rho_m, W_\delta)/\CH(\rho_m, W_\delta) \le 3$.
+For the matching lower bound on $\CNH(\rho_m, W_\delta)$, recall that in full $(d^2-1)$-parameter tomography at $\rho_m = \Id_d/d$, the locally unbiased operators are \emph{uniquely} $X_j = E_j$ (no optimization over $X$), so~\eqref{eq:nh-dual} applies directly on the full space with $Q = (W_\delta^{1/2} \otimes \rho_m^{1/2}) E_{\mathrm{col}} E_{\mathrm{col}}^\dagger (W_\delta^{1/2} \otimes \rho_m^{1/2})$.
+Taking the block-diagonal dual matrix $D := (\Id_{3d} + E_B E_B^\dagger - (E_B E_B^\dagger)^{T_1}) \oplus \Id_{(d^2-4)d}$ (with $B$ placed first), we have $\frac{1}{2}(D + D^{T_1}) = \Id_{(d^2-1)d}$ and $D \succeq 0$ directly by Lemma~\ref{lem:index-swap} ($m = 2$).
+Since the complement block of $Q$ is positive semidefinite, $\CNH(\rho_m, W_\delta) \ge \Tr(DQ) \ge \Tr(D_B Q_{BB}) = \frac{w_B}{d}\bigl(1 + \frac{3}{2} + \frac{1}{2}\bigr)\cdot 3 = \frac{9 w_B}{d}$.
+Dividing by $\CH(\rho_m, W_\delta) = \frac{3 w_B}{d}(1 + O(\epsilon + \epsilon\delta))$ proves $\liminf_{\epsilon,\delta \to 0^+} \CNH(\rho_m, W_\delta)/\CH(\rho_m, W_\delta) \ge 3$, establishing~\eqref{eq:t3-rhom}.
+
+\emph{Exact limits at $\rho_\epsilon = p_1 P_1 + \epsilon P_2$.}
+On full tomography, the uniquely determined locally unbiased operators $X_j = E_j - \Tr(\rho_\epsilon E_j)\Id_d$ satisfy $\Tr(\rho_\epsilon X_j X_k) = 0$ whenever $j,k$ belong to distinct blocks among $\{A, B, C, \{0\}\}$ (by $U(d_1)\times SU(2)$ equivariance), and every operator in $\mathcal{E}_C \cup \{E_0\}$ commutes with $\rho_\epsilon$.
+Hence $\CH(\rho_\epsilon, W_\delta)$ decomposes additively:
+\begin{align*}
+\CH(\rho_\epsilon, W_{U,V}) \;\le\; \CH(\rho_\epsilon, W_\delta)
+&= \CH(\rho_\epsilon, W_{U,V}) + \delta\bigl(p_1(d_1^2 - 1) + \Var_{\rho_\epsilon}(E_0)\bigr) \\
+&\le \CH(\rho_\epsilon, W_{U,V}) + \delta d^2.
+\end{align*}
+We next sandwich both $\CMI(\rho_\epsilon, W_\delta)$ and $\CNH(\rho_\epsilon, W_\delta)$ between their two-block submodel values and $O(\sqrt{\delta})$ perturbations:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Lower bounds (submodel restriction):} For any full-tomography POVM $M$ with $F(M) \succ 0$, Schur complement positivity implies $(F(M)^{-1})_{AB,AB} \succeq (F(M)_{AB,AB})^{-1}$, whence
+\[
+\Tr\bigl(W_\delta F(M)^{-1}\bigr) \;\ge\; \Tr\bigl(W_{U,V}(F(M)_{AB,AB})^{-1}\bigr) \;\ge\; \CMI(\rho_\epsilon, W_{U,V}),
+\]
+proving $\CMI(\rho_\epsilon, W_\delta) \ge \CMI(\rho_\epsilon, W_{U,V})$.
+Similarly, for any full-tomography feasible pair $(X, \mathbb{L})$ in~\eqref{eq:def-CNH}, restricting to the $(A \cup B)$ principal submatrix $(X_{AB}, \mathbb{L}_{AB,AB})$ yields a feasible pair for the $(A \cup B)$ submodel; since $(W_\delta - W_{U,V} \oplus 0) \otimes \rho_\epsilon \succeq 0$ and $\mathbb{L} \succeq X_{\mathrm{col}} X_{\mathrm{col}}^\dagger \succeq 0$, we obtain $\Tr[(W_\delta \otimes \rho_\epsilon)\mathbb{L}] \ge \Tr[(W_{U,V}\otimes \rho_\epsilon)\mathbb{L}_{AB,AB}] \ge \CNH(\rho_\epsilon, W_{U,V})$, proving $\CNH(\rho_\epsilon, W_\delta) \ge \CNH(\rho_\epsilon, W_{U,V})$.
+\item \emph{Upper bounds (decoupled $2$-design completion):} Let $M_{\mathrm{2d}}$ be any full $d$-dimensional complex projective $2$-design POVM with centered canonical estimator $\tilde{\theta}_c^{\mathrm{2d}}(m) := (d+1)\bra{u_m}E_c\ket{u_m} - \Tr(\rho_\epsilon E_c)$, which satisfies $\sum_m \tilde{\theta}_c^{\mathrm{2d}}(m) M_m^{\mathrm{2d}} = E_c - \Tr(\rho_\epsilon E_c)\Id_d$ and total variance $C_\perp(\rho_\epsilon) \le d^2 + d - 1$ on $\mathcal{E}_C \cup \{E_0\}$ uniformly in $\epsilon$ by Theorem~\ref{thm:conj1}(b).
+For $\CMI$, take the explicit POVM $M_{w^*} = M^{(1)} \cup M^{(2)}$ from Part~(b) ($d_2 = 2$) with its explicit linear estimators: $\hat{\theta}_{X_{ab}}(a',b',s,\pm) := \pm \frac{\delta_{aa'}\delta_{bb'}\delta_{s,0}}{2 c_A \sqrt{2 r_1 r_2}}$ (and $s = 1$ for $Y_{ab}$) on $M^{(1)}$, and $\hat{\theta}_k(m) := \frac{3}{1-w^*}\bra{v_m}E_k\ket{v_m}$ on the $V_2$ $2$-design $M^{(2)}$.
+Direct summation yields $\sum_m \hat{\theta}_j(m) M_{w^*,m} = E_j$ identically for every $j \in A \cup B$ (hence zero cross-sensitivity to $\mathcal{E}_C \cup \{E_0\}$ and zero mean at $\rho_\epsilon$), with weighted variance at most $B_{\mathrm{MI}}(\epsilon) := \bigl(\sqrt{2d_1 U} + \sqrt{3V}\bigr)^2 + \frac{4\epsilon}{p_1+\epsilon} U$.
+Mixing $M_\gamma := (1-\gamma) M_{w^*} \cup \gamma M_{\mathrm{2d}}$ ($\gamma \in (0,1)$) with decoupled estimators $\hat{\theta}_j/(1-\gamma)$ on $M_{w^*}$ ($j \in A \cup B$) and $\tilde{\theta}_c^{\mathrm{2d}}/\gamma$ on $M_{\mathrm{2d}}$ ($c \in C \cup \{0\}$) yields exact local unbiasedness $\sum_m \hat{\theta}_j^{\mathrm{full}}(m) M_{\gamma,m} = E_j - \Tr(\rho_\epsilon E_j)\Id_d$ across all $d^2 - 1$ parameters; optimizing over $\gamma \in (0,1)$ gives
+\[
+\CMI(\rho_\epsilon, W_\delta) \;\le\; \Bigl(\sqrt{B_{\mathrm{MI}}(\epsilon)} + \sqrt{\delta(d^2 + d - 1)}\Bigr)^2.
+\]
+Identically, for $\CNH$, let $\mathbb{L}^*_{AB}$ attain $\CNH(\rho_\epsilon, W_{U,V})$ at $X_{AB} = E_{AB}$, and let $\mathbb{L}_\perp$ be the feasible matrix induced by $(M_{\mathrm{2d}}, \tilde{\theta}^{\mathrm{2d}}_\perp)$ for $X_\perp = (E_c - \Tr(\rho_\epsilon E_c)\Id_d)_{c \in C \cup \{0\}}$, so $\Tr[(\Id_{p_\perp}\otimes \rho_\epsilon)\mathbb{L}_\perp] \le d^2 + d - 1$.
+For any $\gamma > 0$, the block-diagonal $T_1$-symmetric matrix $\mathbb{L}_{\mathrm{full}} := (1+\gamma)\mathbb{L}^*_{AB} \oplus (1+\gamma^{-1})\mathbb{L}_\perp$ satisfies $\mathbb{L}_{\mathrm{full}} \succeq [X_{AB}; X_\perp][X_{AB}^\dagger, X_\perp^\dagger]$ because $(1+\gamma)X_{AB}X_{AB}^\dagger \oplus (1+\gamma^{-1})X_\perp X_\perp^\dagger - [X_{AB}; X_\perp][X_{AB}^\dagger, X_\perp^\dagger] = [\sqrt{\gamma} X_{AB}; -\gamma^{-1/2} X_\perp][\sqrt{\gamma} X_{AB}^\dagger, -\gamma^{-1/2} X_\perp^\dagger] \succeq 0$.
+Optimizing over $\gamma > 0$ gives
+\[
+\CNH(\rho_\epsilon, W_\delta) \;\le\; \Bigl(\sqrt{\CNH(\rho_\epsilon, W_{U,V})} + \sqrt{\delta(d^2 + d - 1)}\Bigr)^2.
+\]
+\end{itemize}
+Because $\delta d^2 \to 0$ and $\sqrt{\delta(d^2+d-1)} \to 0$ uniformly in $\epsilon$ as $\delta \to 0^+$, the joint limits $\lim_{\epsilon,\delta \to 0^+}$ exist and coincide with the submodel limits $\lim_{\epsilon \to 0^+}$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item By Part (b)(ii), $\max_{U,V>0} \lim_{\epsilon,\delta \to 0^+} \CMI(\rho_\epsilon, W_\delta)/\CH(\rho_\epsilon, W_\delta) = d + 1 > 3$.
+\item By Theorem~\ref{thm:exactNH}(a) below (since $\tau = \Theta(1/\epsilon) \to \infty \ge 2/3$), setting $t := 2U/V > 0$,
+\[
+\lim_{\epsilon,\delta \to 0^+} \frac{\CNH(\rho_\epsilon, W_\delta)}{\CH(\rho_\epsilon, W_\delta)}
+\;=\; \frac{(d-2)t + 3 + \sqrt{6(d-2)t}}{t + 1},
+\]
+which is the Rayleigh quotient (in $(\sqrt{t}, 1)^T$) of the $2 \times 2$ real symmetric matrix
+\[
+M_d := \begin{pmatrix} d-2 & \sqrt{3(d-2)/2} \\ \sqrt{3(d-2)/2} & 3 \end{pmatrix}.
+\]
+Its unique maximum over $t > 0$ is its largest eigenvalue
+\[
+\lambda_{\max}(d) \;=\; \frac{d + 1 + \sqrt{(d - 5)^2 + 6(d - 2)}}{2}.
+\]
+Since $(d-5)^2 + 6(d-2) > (5-d)^2$ for all $d \ge 3$ and $(d-5)^2 + 6(d-2) = (d-2)^2 + 9 > (d-2)^2$, we obtain $\lambda_{\max}(d) > \max(3, d - \frac{1}{2})$ for every $d \ge 3$.
+\end{itemize}
+This proves~\eqref{eq:t3-refute} and completes the proof of Theorem~\ref{thm:twoblock}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:exactNH}: Exact All-Regime Nagaoka--Hayashi Phase Transition and Separation}
+
+By Lemma~\ref{lem:twirl}, the Nagaoka--Hayashi bound $\CNH(\rho(p_1,p_2), W_{U,V})$ equals the value of the fixed-$X$ primal--dual SDP~\eqref{eq:nh-primal}--\eqref{eq:nh-dual} with $X_j = E_j$, i.e.\ $Q = Y Y^\dagger$ where $Y_j = \sqrt{w_j}\,\rho^{1/2} E_j$.
+We construct a unified one-parameter family of dual certificates $D(\lambda)$ ($\lambda \in [0,1]$) and a unified closed-form primal certificate $L^*(\tau_{\mathrm{eff}})$ achieving zero duality gap across the entire positive quadrant $(p_1, p_2, U, V > 0)$.
+
+\subsection{Step 1: One-Parameter Family of Dual Certificates \texorpdfstring{$D(\lambda)$}{D(lambda)}}
+
+Define the two stacked $pd \times d$ matrices $G = [G_1; \dots; G_p]$ and $H = [H_1; \dots; H_p]$ by
+\begin{equation}\label{eq:def-GH}
+G_j := \begin{cases} \sqrt{2}\, P_1 E_j & j \in A, \\ E_j & j \in B, \end{cases}
+\qquad
+H_j := \begin{cases} \sqrt{2}\, P_2 E_j & j \in A, \\ 0 & j \in B. \end{cases}
+\end{equation}
+Explicitly, on each inter-block pair $(X_{ab}, Y_{ab})$ ($a \in V_1$, $b \in V_2$),
+\begin{equation}\label{eq:GH-explicit}
+G_{X_{ab}} = \ketbra{a}{b}, \quad G_{Y_{ab}} = -i\ketbra{a}{b}, \qquad
+H_{X_{ab}} = \ketbra{b}{a}, \quad H_{Y_{ab}} = i\ketbra{b}{a}.
+\end{equation}
+Let $\Omega_A \in \Herm(\C^p)$ be the block-diagonal Hermitian matrix equal to $\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}$ on each $(X_{ab}, Y_{ab})$ pair in $A$ and $0$ on $B$.
+For any $\lambda \in [0,1]$, set $c := \sqrt{1 - \lambda} \in [0,1]$ and define the positive-semidefinite Gram matrix
+\begin{equation}\label{eq:def-MG}
+M_G(\lambda) \;:=\; \begin{pmatrix} c G_A \\ G_B \end{pmatrix}\begin{pmatrix} c G_A^\dagger & G_B^\dagger \end{pmatrix} + \lambda \begin{pmatrix} G_A \\ 0 \end{pmatrix}\begin{pmatrix} G_A^\dagger & 0 \end{pmatrix}
+\;=\; \begin{pmatrix} G_A G_A^\dagger & c\, G_A G_B^\dagger \\ c\, G_B G_A^\dagger & G_B G_B^\dagger \end{pmatrix} \;\succeq\; 0,
+\end{equation}
+where $G_A := [G_j]_{j \in A}$ and $G_B := [G_k]_{k \in B}$.
+Construct the one-parameter dual family
+\begin{equation}\label{eq:def-Dlam}
+\begin{aligned}
+D(\lambda) \;:=\;& (\Id_p + \Omega_A) \otimes P_1 \;+\; \bigl(\Id_p + (1 - 2\lambda)\Omega_A\bigr) \otimes P_2 \\
+&+\; \bigl(M_G(\lambda) - M_G(\lambda)^{T_1}\bigr) \;+\; \lambda\bigl(H H^\dagger - (H H^\dagger)^{T_1}\bigr).
+\end{aligned}
+\end{equation}
+At $\lambda = 0$, the matrix $D(0) = (\Id_p + \Omega_A)\otimes \Id_d + G G^\dagger - (G G^\dagger)^{T_1}$ is parameter-free.
+
+\begin{proposition}[All-Regime Dual Feasibility and Exact Dual Objective]\label{prop:dual}
+For all $d_1 \ge 1$, $d_2 \ge 2$, $p_1, p_2, U, V > 0$ ($d_1 p_1 + d_2 p_2 = 1$), and every $\lambda \in [0,1]$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+\item $\frac{1}{2}(D(\lambda) + D(\lambda)^{T_1}) = \Id_{pd}$;
+\item $D(\lambda) \succeq 0$;
+\item Setting $r := \frac{d_2+1}{d_2}\tau$, the dual objective evaluates identically to
+\begin{equation}\label{eq:dual-obj-lam}
+\begin{aligned}
+\Tr\bigl(D(\lambda) Q\bigr) \;=\;& \frac{2(d_1 p_1 + p_2)}{p_1 + p_2}\, U + (d_2 + 1) V + 2 C_{\mathrm{cross}} \\
+&+\; C_{\mathrm{cross}}\!\left(\frac{\lambda}{r} + 2\sqrt{1 - \lambda} - 2\right).
+\end{aligned}
+\end{equation}
+In particular, choosing $\lambda^* := 0$ for $\tau \ge \frac{d_2}{d_2+1}$ ($r \ge 1$) and $\lambda^* := 1 - r^2 \in (0,1)$ for $0 < \tau < \frac{d_2}{d_2+1}$ ($0 < r < 1$) yields
+\begin{equation}\label{eq:dual-opt-val}
+\Tr\bigl(D(\lambda^*) Q\bigr) \;=\;
+\begin{cases}
+\displaystyle \frac{2(d_1 p_1 + p_2)}{p_1 + p_2}\, U + (d_2 + 1) V + 2 C_{\mathrm{cross}}, & \displaystyle \tau \ge \frac{d_2}{d_2 + 1}, \\[12pt]
+\displaystyle \frac{2}{p_1 + p_2}\, U + \frac{d_2 + 1}{d_2 p_2}\, V, & \displaystyle 0 < \tau < \frac{d_2}{d_2 + 1},
+\end{cases}
+\end{equation}
+and for $0 < \tau < \frac{d_2}{d_2+1}$, $\Tr(D(\lambda^*) Q) - \Tr(D(0) Q) = C_{\mathrm{cross}}\frac{(1 - r)^2}{r} > 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $\Omega_A^T = -\Omega_A$ and $(A - A^{T_1})^{T_1} = -(A - A^{T_1})$, the $T_1$-symmetric part of $D(\lambda)$ is $\Id_p \otimes (P_1 + P_2) = \Id_{pd}$.
+
+\medskip\noindent(ii) Since $M_G(\lambda) \succeq 0$ and $\lambda H H^\dagger \succeq 0$, it suffices to prove the operator inequality
+\begin{equation}\label{eq:dual-psd-core}
+\begin{aligned}
+(\Id_p + \Omega_A) \otimes P_1 + \bigl((1-\lambda)(\Id_p + \Omega_A) + \lambda(\Id_p - \Omega_A)\bigr) \otimes P_2 \\
+\succeq\; M_G(\lambda)^{T_1} + \lambda (H H^\dagger)^{T_1}.
+\end{aligned}
+\end{equation}
+Fix any vector $\ket{\Psi} = (\ket{\psi_j})_{j=1}^p \in \C^p \otimes \C^d$.
+On each pair $(X_{ab}, Y_{ab})$ in $A$, pass to the orthonormal circular basis
+\[
+\ket{\phi_{ab}} := \frac{\ket{\psi_{X_{ab}}} - i\ket{\psi_{Y_{ab}}}}{\sqrt{2}}, \qquad
+\ket{\chi_{ab}} := \frac{\ket{\psi_{X_{ab}}} + i\ket{\psi_{Y_{ab}}}}{\sqrt{2}}.
+\]
+Because $\Id_2 + \Omega_2 = \begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix}$ has eigenvalue $2$ on $\ket{\phi_{ab}}$ and $0$ on $\ket{\chi_{ab}}$, whereas $\Id_2 - \Omega_2$ has eigenvalue $0$ on $\ket{\phi_{ab}}$ and $2$ on $\ket{\chi_{ab}}$, the left-hand side of~\eqref{eq:dual-psd-core} evaluated on $\ket{\Psi}$ equals
+\begin{equation}\label{eq:dual-lhs}
+\begin{aligned}
+2\sum_{a,b} \|P_1 \phi_{ab}\|^2 &+ 2(1-\lambda)\sum_{a,b} \|P_2 \phi_{ab}\|^2 + 2\lambda\sum_{a,b} \|P_2 \chi_{ab}\|^2 \\
+&+ \sum_{k \in B} \bigl(\|P_1 \psi_k\|^2 + \|P_2 \psi_k\|^2\bigr).
+\end{aligned}
+\end{equation}
+On the right-hand side,~\eqref{eq:GH-explicit} gives $G_{X_{ab}}\ket{\psi_{X_{ab}}} + G_{Y_{ab}}\ket{\psi_{Y_{ab}}} = \sqrt{2}\ketbra{a}{b}\ket{\phi_{ab}}$ (so $M_G(\lambda)^{T_1}$ depends exclusively on $\phi$ and $\psi_B$), while $H_{X_{ab}}\ket{\psi_{X_{ab}}} + H_{Y_{ab}}\ket{\psi_{Y_{ab}}} = \sqrt{2}\ketbra{b}{a}\ket{\chi_{ab}}$ (so $(H H^\dagger)^{T_1}$ depends exclusively on $\chi$).
+Bounding the four pieces separately:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{$M_G(\lambda)^{T_1}$ $AA$ piece:} Defining the $d_1 \times d_1$ matrix $(R_b)_{a,a'} := \braket{a}{\phi_{a'b}}$ for each $b \in V_2$,
+\[
+2 \sum_{a,a' \in V_1} \sum_{b,b' \in V_2} \braket{\phi_{ab}}{a'}\braket{b'}{b}\braket{a}{\phi_{a'b'}}
+\;=\; 2 \sum_{b \in V_2} \sum_{a,a' \in V_1} (R_b)_{a',a}^*\, (R_b)_{a,a'}
+\;=\; 2 \sum_{b \in V_2} \Tr(R_b^\dagger R_b^T).
+\]
+By Cauchy--Schwarz for the Hilbert--Schmidt inner product, $|\Tr(R_b^\dagger R_b^T)| \le \|R_b\|_F \|R_b^T\|_F = \sum_{a,a'} |\braket{a}{\phi_{a'b}}|^2 = \sum_{a'} \|P_1 \phi_{a'b}\|^2$, so the $AA$ piece is at most $2\sum_{a,b} \|P_1 \phi_{ab}\|^2$.
+\item \emph{$M_G(\lambda)^{T_1}$ $AB + BA$ piece:} With $c = \sqrt{1 - \lambda}$ and $S_a := \sum_{b \in V_2} \ket{b}\bra{P_2 \phi_{ab}} \in \C^{d_2 \times d_2}$,
+\[
+2 c \operatorname{Re} \sum_{a \in V_1} \sum_{k \in B} \braket{a}{\psi_k} \left(\sqrt{2} \sum_{b \in V_2} \bra{P_2 \phi_{ab}} E_k \ket{b}\right)
+\;=\; 2\operatorname{Re} \sum_{a \in V_1} \sum_{k \in B} \braket{a}{\psi_k}\,\sqrt{2(1-\lambda)}\,\Tr(E_k S_a).
+\]
+Since $\{E_k\}_{k \in B}$ is orthonormal in $\C^{d_2 \times d_2}$, Bessel's inequality gives $\sum_{k \in B} |\Tr(E_k S_a)|^2 \le \Tr(S_a^\dagger S_a) = \sum_{b \in V_2} \|P_2 \phi_{ab}\|^2$.
+Applying Cauchy--Schwarz and AM--GM ($2\sqrt{2(1-\lambda)}\,xy \le 2(1-\lambda)x^2 + y^2$) for each $a \in V_1$ bounds this piece by
+\[
+2(1-\lambda)\sum_{a \in V_1, b \in V_2} \|P_2 \phi_{ab}\|^2 + \sum_{k \in B} \|P_1 \psi_k\|^2.
+\]
+\item \emph{$M_G(\lambda)^{T_1}$ $BB$ piece:} By Lemma~\ref{lem:index-swap} applied on $V_2$ ($m = d_2$) to $\{P_2 \psi_k\}_{k \in B}$,
+\[
+\sum_{j,k \in B} \bra{P_2 \psi_j} E_k E_j \ket{P_2 \psi_k} \;\le\; \sum_{k \in B} \|P_2 \psi_k\|^2.
+\]
+\item \emph{$\lambda(H H^\dagger)^{T_1}$ piece:} Defining the $d_2 \times d_2$ matrix $(K_a)_{b,b'} := \braket{b}{\chi_{ab'}}$ for each $a \in V_1$,
+\begin{align*}
+\lambda \bra{\Psi}(H H^\dagger)^{T_1}\ket{\Psi}
+&= 2\lambda \sum_{a \in V_1} \sum_{b,b' \in V_2} \braket{\chi_{ab}}{b'}\braket{b}{\chi_{ab'}} \\
+&= 2\lambda \sum_{a \in V_1} \Tr(K_a^\dagger K_a^T)
+\;\le\; 2\lambda \sum_{a \in V_1, b \in V_2} \|P_2 \chi_{ab}\|^2.
+\end{align*}
+\end{enumerate}
+Summing all four upper bounds matches~\eqref{eq:dual-lhs} identically, proving~\eqref{eq:dual-psd-core} and hence $D(\lambda) \succeq 0$.
+
+\medskip\noindent(iii) First evaluate $\Tr(D(0) Q) = \Tr(D(0)_{AA} Q_{AA}) + \Tr(D(0)_{BB} Q_{BB}) + 2\operatorname{Re}\Tr(D(0)_{AB} Q_{BA})$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{$AA$ contribution at $\lambda=0$:} Recall $Q_{jk} = w_A \rho^{1/2} E_j E_k \rho^{1/2}$ ($j,k \in A$).
+First, $\Tr(Q_{AA}) = p_A w_A \frac{p_1+p_2}{2} = U$.
+Second, on each pair $(X_{ab}, Y_{ab})$, $Q_{Y_{ab}, X_{ab}} = -\frac{i}{2} w_A (p_1\ketbra{a}{a} - p_2\ketbra{b}{b})$, so $\Tr\bigl((\Omega_A \otimes \Id_d) Q_{AA}\bigr) = d_1 d_2 \cdot 2\operatorname{Re}\Tr\bigl((-i\Id_d)(-\frac{i}{2}w_A(p_1\ketbra{a}{a} - p_2\ketbra{b}{b}))\bigr) = d_1 d_2 w_A (p_2 - p_1) = \frac{p_2 - p_1}{p_1+p_2} U$.
+Third, since $G_j = \sqrt{2} P_1 E_j$ and $\sum_{j \in A} G_j^\dagger G_j = \sum_{a,b} 2\ketbra{b}{b} = 2 d_1 P_2$,
+\[
+\Tr(G_A G_A^\dagger Q_{AA}) \;=\; \frac{w_A p_1}{2}\Tr\Bigl(\bigl(\sum_{j \in A} G_j^\dagger G_j\bigr)^2\Bigr) \;=\; \frac{w_A p_1}{2}\cdot 4 d_1^2 d_2 \;=\; \frac{2 d_1 p_1}{p_1+p_2} U.
+\]
+Fourth, by~\eqref{eq:GH-explicit}, $G_{X_{ab}} G_{X_{a'b'}}^\dagger = G_{Y_{ab}} G_{Y_{a'b'}}^\dagger = \delta_{bb'}\ketbra{a}{a'}$ whereas $G_{X_{ab}} G_{Y_{a'b'}}^\dagger = -G_{Y_{ab}} G_{X_{a'b'}}^\dagger = i\delta_{bb'}\ketbra{a}{a'}$; summing $(XX, XY, YX, YY)$ in $\Tr(G_k G_j^\dagger \cdot G_k G_j^\dagger)$ gives $\delta_{bb'}\Tr((\ketbra{a}{a'})^2)(1 + i^2 + (-i)^2 + 1) = 0$, so $\Tr((G_A G_A^\dagger)^{T_1} Q_{AA}) = 0$.
+Adding the three nonzero $AA$ terms gives $\Tr(D(0)_{AA} Q_{AA}) = \frac{2(d_1 p_1 + p_2)}{p_1 + p_2} U$.
+\item \emph{$BB$ contribution:} Since $Q_{BB} = w_B p_2 E_B E_B^\dagger$ and $G_B = E_B$, Lemma~\ref{lem:index-swap} gives
+\begin{align*}
+\Tr(D(0)_{BB} Q_{BB}) &= w_B p_2 \Bigl(1 + \frac{d_2^2 - 1}{d_2} + \frac{1}{d_2}\Bigr) \Tr(E_B^\dagger E_B) \\
+&= (d_2 + 1) w_B p_2 (d_2^2 - 1) \;=\; (d_2 + 1) V.
+\end{align*}
+\item \emph{$AB + BA$ contribution at $\lambda = 0$:} For $j \in A$ and $k \in B$, $D(0)_{jk} = \sqrt{2}(P_1 E_j E_k - E_k E_j P_1)$ while $Q_{kj} = \sqrt{w_A w_B p_1 p_2}\, E_k E_j P_1$, so $\Tr(E_k E_j P_1 \cdot E_k E_j P_1) = 0$ and
+\begin{align*}
+2\operatorname{Re}\Tr(D(0)_{AB} Q_{BA})
+&= 2\sqrt{2 w_A w_B p_1 p_2} \sum_{j \in A, k \in B} \Tr(P_1 E_j E_k^2 E_j) \\
+&= 2\sqrt{2 w_A w_B p_1 p_2}\,\frac{d_2^2 - 1}{d_2} \cdot d_1 d_2
+\;=\; 2 C_{\mathrm{cross}}.
+\end{align*}
+\end{itemize}
+Now compute the $\lambda$-dependent increment $\Tr\bigl((D(\lambda) - D(0)) Q\bigr)$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item The $AB + BA$ block is scaled by $c = \sqrt{1 - \lambda}$, contributing $2(\sqrt{1-\lambda} - 1) C_{\mathrm{cross}}$.
+\item The $-2\lambda(\Omega_A \otimes P_2)$ term acts on $Q_{AA,2}$ where $(Q_{AA,2})_{Y_{ab}, X_{ab}} = \frac{i}{2} w_A p_2 \ketbra{b}{b}$, contributing $-2\lambda \cdot d_1 d_2 \cdot 2\operatorname{Re}\Tr((-i)(\frac{i}{2})w_A p_2 \ketbra{b}{b}) = -2\lambda d_1 d_2 w_A p_2 = -2\lambda \frac{p_2}{p_1+p_2} U$.
+\item Since $\sum_{j \in A} H_j^\dagger H_j = \sum_{a,b} 2\ketbra{a}{a} = 2 d_2 P_1$, the $\lambda H H^\dagger$ term yields $\lambda \frac{w_A p_2}{2} \Tr((2 d_2 P_1)^2) = 2\lambda d_2 \frac{p_2}{p_1+p_2} U$, while $\Tr((H H^\dagger)^{T_1} Q_{AA,2}) = 0$ by the same $(1 + i^2 + (-i)^2 + 1) = 0$ cancellation.
+\end{itemize}
+Noting that $2(d_2 - 1)\frac{p_2}{p_1+p_2} U = \frac{d_2}{d_2+1}\cdot \frac{2(d_2^2-1)}{d_2}\frac{p_2}{p_1+p_2} U = \frac{d_2}{d_2+1}\frac{C_{\mathrm{cross}}}{\tau} = \frac{C_{\mathrm{cross}}}{r}$, summing these increments yields~\eqref{eq:dual-obj-lam}.
+Finally, for $0 < r < 1$, substituting $\lambda^* = 1 - r^2$ gives $\frac{\lambda^*}{r} + 2\sqrt{1-\lambda^*} - 2 = \frac{1-r^2}{r} + 2r - 2 = \frac{(1-r)^2}{r} > 0$; expanding $C_{\mathrm{cross}}/r = 2(d_2-1)\frac{p_2}{p_1+p_2} U$ and $C_{\mathrm{cross}} r = \frac{d_1(d_2+1)}{d_2}\frac{p_1}{p_2} V$ and using $d_1 p_1 + d_2 p_2 = 1$ cancels $2 C_{\mathrm{cross}}$ and produces~\eqref{eq:dual-opt-val}.
+\end{proof}
+
+\subsection{Step 2: Unified Closed-Form Primal Certificate \texorpdfstring{$L^*(\tau_{\mathrm{eff}})$}{L*(tau\_eff)} Across Both Phases}
+
+Decompose the ambient space $\C^p \otimes \C^d$ into two orthogonal sectors:
+\[
+\mathcal{S}_1 := (\C^{p_A} \otimes V_1) \oplus (\C^{p_B} \otimes V_2), \qquad
+\mathcal{S}_2 := (\C^{p_A} \otimes V_2) \oplus (\C^{p_B} \otimes V_1).
+\]
+Writing $Y_j = \sqrt{w_A p_1}\, P_1 E_j + \sqrt{w_A p_2}\, P_2 E_j$ for $j \in A$ and $Y_k = \sqrt{w_B p_2}\, E_k$ for $k \in B$, observe that $P_2 E_j$ maps $V_1 \to V_2$ while both $P_1 E_j$ and $E_k$ vanish on $V_1$.
+Hence $Q = Y Y^\dagger$ is strictly block-diagonal across $\mathcal{S}_1 \oplus \mathcal{S}_2$:
+\begin{equation}\label{eq:Q-sector-split}
+Q \;=\; Q_{\mathcal{S}_1} \oplus Q_{\mathcal{S}_2}, \qquad
+Q_{\mathcal{S}_1} = \begin{pmatrix} Q_{AA,1} & Q_{AB} \\ Q_{AB}^\dagger & Q_{BB,2} \end{pmatrix}, \qquad
+Q_{\mathcal{S}_2} = \begin{pmatrix} Q_{AA,2} & 0 \\ 0 & 0 \end{pmatrix},
+\end{equation}
+where $Q_{AA,1} := (\Id_{p_A}\otimes P_1) Q_{AA} (\Id_{p_A}\otimes P_1)$, $Q_{AA,2} := (\Id_{p_A}\otimes P_2) Q_{AA} (\Id_{p_A}\otimes P_2)$, and $Q_{BB,2} := (\Id_{p_B}\otimes P_2) Q_{BB} (\Id_{p_B}\otimes P_2)$.
+Crucially, $Q_{AB}$ maps $\C^{p_B} \otimes V_2 \to \C^{p_A} \otimes V_1$ (purely inside $\mathcal{S}_1$), whereas its partial transpose $(Q^{T_1})_{AB}$ maps $\C^{p_B} \otimes V_1 \to \C^{p_A} \otimes V_2$ (purely inside $\mathcal{S}_2$).
+
+For any $\tau_{\mathrm{eff}} > 0$, define $c_{B1}(\tau_{\mathrm{eff}}) := \frac{w_B p_1}{\tau_{\mathrm{eff}}} > 0$ and construct the $T_1$-symmetric primal matrix $L^*(\tau_{\mathrm{eff}}) = L^*_{\mathcal{S}_1} \oplus L^*_{\mathcal{S}_2}(\tau_{\mathrm{eff}})$ blockwise by
+\begin{align}
+L^*_{AA,1} &:= \frac{d_1}{d_1 + 1}\Bigl(Q_{AA,1} + Q_{AA,1}^{T_1} + w_A p_1 (\Id_{p_A} \otimes P_1)\Bigr), \label{eq:L-AA1}\\
+L^*_{BB,2} &:= \frac{d_2 + 1}{d_2 + 2}\Bigl(Q_{BB,2} + Q_{BB,2}^{T_1} + w_B p_2 (\Id_{p_B} \otimes P_2)\Bigr), \label{eq:L-BB2}\\
+L^*_{BB,1}(\tau_{\mathrm{eff}}) &:= c_{B1}(\tau_{\mathrm{eff}}) (\Id_{p_B} \otimes P_1), \label{eq:L-BB1}\\
+L^*_{AA,2}(\tau_{\mathrm{eff}}) &:= \left(1 - \frac{\tau_{\mathrm{eff}}}{d_2}\right)\bigl(Q_{AA,2} + Q_{AA,2}^{T_1}\bigr) + \tau_{\mathrm{eff}} w_A p_2 (\Id_{p_A} \otimes P_2), \label{eq:L-AA2}\\
+L^*_{AB}   &:= Q_{AB} + (Q^{T_1})_{AB}, \qquad L^*_{BA} := (L^*_{AB})^\dagger. \label{eq:L-AB}
+\end{align}
+
+\begin{proposition}[All-Regime Primal Feasibility and Zero Duality Gap]\label{prop:primal}
+For all $d_1 \ge 1$, $d_2 \ge 2$, $p_1, p_2, U, V > 0$ ($d_1 p_1 + d_2 p_2 = 1$), and any $\tau_{\mathrm{eff}} > 0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+\item $L^*(\tau_{\mathrm{eff}})^{T_1} = L^*(\tau_{\mathrm{eff}})$;
+\item $L^*(\tau_{\mathrm{eff}}) \succeq Q$ if and only if $\tau_{\mathrm{eff}} \ge \frac{d_2}{d_2 + 1}$;
+\item Setting $\tau_{\mathrm{eff}} := \max\bigl(\tau,\, \frac{d_2}{d_2 + 1}\bigr)$ gives $L^*(\tau_{\mathrm{eff}}) \succeq Q$ and $\Tr\bigl(L^*(\tau_{\mathrm{eff}})\bigr) = \Tr\bigl(D(\lambda^*) Q\bigr)$ across the entire positive quadrant $(p_1, p_2, U, V > 0)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Every diagonal block~\eqref{eq:L-AA1}--\eqref{eq:L-AA2} is manifestly $T_1$-symmetric, and for $(j,k) \in A \times B$, $(L^*)_{kj} = (L^*_{jk})^\dagger = (Q_{jk} + Q_{kj})^\dagger = Q_{kj} + Q_{jk} = L^*_{jk}$ because $Q$ is Hermitian; hence $L^*(\tau_{\mathrm{eff}})^{T_1} = L^*(\tau_{\mathrm{eff}})$.
+
+\medskip\noindent(ii) Because $L^*(\tau_{\mathrm{eff}}) - Q = (L^*_{\mathcal{S}_1} - Q_{\mathcal{S}_1}) \oplus (L^*_{\mathcal{S}_2}(\tau_{\mathrm{eff}}) - Q_{\mathcal{S}_2})$, we analyze the two sectors independently.
+
+\emph{Sector 1.} By~\eqref{eq:L-AB}, the off-diagonal block of $L^*_{\mathcal{S}_1} - Q_{\mathcal{S}_1}$ is $Q_{AB} - Q_{AB} = 0$, so $L^*_{\mathcal{S}_1} - Q_{\mathcal{S}_1} = (L^*_{AA,1} - Q_{AA,1}) \oplus (L^*_{BB,2} - Q_{BB,2})$.
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item For $L^*_{AA,1} - Q_{AA,1}$: write $Q_{AA,1} = \frac{w_A p_1}{2} G_A G_A^\dagger$.
+In the circular basis $(\phi, \chi)$ on $A$, $G_A G_A^\dagger$ acts exclusively on $\chi$ with nonzero eigenvalue $2 d_1$ (since $G_A^\dagger G_A = 2 d_1 P_2$), whereas $(G_A G_A^\dagger)^{T_1}$ acts exclusively on $\phi$ with entries $2\delta_{bb'}\ketbra{a'}{a}$ (twice the swap operator on $V_1 \otimes V_1$, whose eigenvalues are $+2$ for $d_1 = 1$ and $\{-2, +2\}$ for $d_1 \ge 2$).
+Thus $Q_{AA,1}$ and $Q_{AA,1}^{T_1}$ have orthogonal supports, and in units of $w_A p_1$, $Q_{AA,1}$ has eigenvalues $\{0, d_1\}$ on $\chi$ while $Q_{AA,1}^{T_1}$ has eigenvalues contained in $\{-1, +1\}$ on $\phi$.
+Evaluating $L^*_{AA,1} - Q_{AA,1} = \bigl(\frac{d_1}{d_1+1} - 1\bigr) Q_{AA,1} + \frac{d_1}{d_1+1} Q_{AA,1}^{T_1} + \frac{d_1}{d_1+1} w_A p_1 (\Id_{p_A} \otimes P_1)$ on each eigenspace gives:
+on $\chi$ (where $Q_{AA,1} = d_1$, $Q_{AA,1}^{T_1} = 0$): $-\frac{1}{d_1+1} d_1 + \frac{d_1}{d_1+1} = 0$;
+on $\chi$ (where $Q_{AA,1} = 0$): $\frac{d_1}{d_1+1} > 0$;
+on $\phi$ (where $Q_{AA,1} = 0$, $Q_{AA,1}^{T_1} \in \{-1, +1\}$): $\frac{d_1}{d_1+1}(1 \pm 1) \ge 0$.
+Hence $L^*_{AA,1} - Q_{AA,1} \succeq 0$ unconditionally for all $d_1 \ge 1$.
+\item For $L^*_{BB,2} - Q_{BB,2}$: recall $Q_{BB,2} = w_B p_2 E_B E_B^\dagger$.
+By Lemma~\ref{lem:index-swap}, $E_B E_B^\dagger$ and $(E_B E_B^\dagger)^{T_1}$ commute (both preserve $\operatorname{ran}(E_B)$, where they act as scalars $\frac{d_2^2-1}{d_2}$ and $-\frac{1}{d_2}$, respectively), and on $\operatorname{ran}(E_B)^\perp$ we have $E_B E_B^\dagger = 0$ and $(E_B E_B^\dagger)^{T_1} \succeq -\Id$.
+Evaluating $L^*_{BB,2} - Q_{BB,2}$ in units of $w_B p_2$:
+on $\operatorname{ran}(E_B)$: $\bigl(\frac{d_2+1}{d_2+2} - 1\bigr)\frac{d_2^2-1}{d_2} + \frac{d_2+1}{d_2+2}\bigl(-\frac{1}{d_2} + 1\bigr) = \frac{-(d_2^2-1) + (d_2+1)(d_2-1)}{d_2(d_2+2)} = 0$;
+on $\operatorname{ran}(E_B)^\perp$: $\frac{d_2+1}{d_2+2}\bigl(\Id + (E_B E_B^\dagger)^{T_1}\bigr) \succeq 0$.
+Hence $L^*_{BB,2} - Q_{BB,2} \succeq 0$ unconditionally for all $d_2 \ge 2$.
+\end{itemize}
+
+\emph{Sector 2.} On $\mathcal{S}_2 = (\C^{p_A} \otimes V_2) \oplus (\C^{p_B} \otimes V_1)$, since $c_{B1}(\tau_{\mathrm{eff}}) = \frac{w_B p_1}{\tau_{\mathrm{eff}}} > 0$, Schur complement positivity implies $L^*_{\mathcal{S}_2}(\tau_{\mathrm{eff}}) - Q_{\mathcal{S}_2} \succeq 0$ if and only if
+\begin{equation}\label{eq:sec2-schur}
+L^*_{AA,2}(\tau_{\mathrm{eff}}) \;\succeq\; Q_{AA,2} + S_{A2}(\tau_{\mathrm{eff}}), \qquad
+S_{A2}(\tau_{\mathrm{eff}}) := \frac{1}{c_{B1}(\tau_{\mathrm{eff}})} (Q^{T_1})_{AB} (Q^{T_1})_{AB}^\dagger.
+\end{equation}
+For $j, j' \in A$, recall $(Q^{T_1})_{jk} = \sqrt{w_A w_B p_1 p_2}\, E_k E_j P_1$ ($k \in B$).
+Applying the $SU(d_2)$ completeness identity $\sum_{k \in B} E_k M E_k = \Tr(P_2 M)P_2 - \frac{1}{d_2} P_2 M P_2$ to $M = E_j P_1 E_{j'}$ gives
+\begin{align*}
+\bigl(S_{A2}(\tau_{\mathrm{eff}})\bigr)_{j,j'}
+&= \frac{w_A w_B p_1 p_2}{c_{B1}(\tau_{\mathrm{eff}})} \sum_{k \in B} E_k E_j P_1 E_{j'} E_k \\
+&= \tau_{\mathrm{eff}} w_A p_2 \Bigl[\Tr(P_2 E_j P_1 E_{j'}) P_2 - \frac{1}{d_2} P_2 E_j P_1 E_{j'} P_2\Bigr].
+\end{align*}
+Observe that $w_A p_2 P_2 E_j P_1 E_{j'} P_2 = (Q_{AA,2})_{j,j'}$ and $\Tr(P_2 E_j P_1 E_{j'}) = \frac{1}{2}(\Id_{p_A} + \Omega_A)_{j,j'}$.
+Therefore
+\[
+Q_{AA,2} + S_{A2}(\tau_{\mathrm{eff}}) \;=\; \left(1 - \frac{\tau_{\mathrm{eff}}}{d_2}\right) Q_{AA,2} + \frac{\tau_{\mathrm{eff}}}{2} w_A p_2 \bigl((\Id_{p_A} + \Omega_A) \otimes P_2\bigr).
+\]
+Subtracting this from~\eqref{eq:L-AA2}, the $Q_{AA,2}$ term cancels identically:
+\begin{equation}\label{eq:sec2-slack}
+L^*_{AA,2}(\tau_{\mathrm{eff}}) - \bigl(Q_{AA,2} + S_{A2}(\tau_{\mathrm{eff}})\bigr)
+\;=\; \left(1 - \frac{\tau_{\mathrm{eff}}}{d_2}\right) Q_{AA,2}^{T_1} + \frac{\tau_{\mathrm{eff}}}{2} w_A p_2 \bigl((\Id_{p_A} - \Omega_A) \otimes P_2\bigr).
+\end{equation}
+In the circular basis $(\phi, \chi)$ on $A$, because $P_2 X_{ab} = \frac{1}{\sqrt{2}}\ketbra{b}{a}$ and $P_2 Y_{ab} = \frac{i}{\sqrt{2}}\ketbra{b}{a}$, $Q_{AA,2}$ acts exclusively on $\phi$ while $Q_{AA,2}^{T_1}$ acts exclusively on $\chi$, where $\frac{1}{2}(\Id_{p_A} - \Omega_A) = \Id$.
+Moreover, on $\chi$, $(Q_{AA,2}^{T_1})_{(a,b),(a',b')} = w_A p_2 \delta_{aa'}\ketbra{b'}{b}$ is $w_A p_2$ times the swap operator on $V_2 \otimes V_2$, whose exact spectrum (since $d_2 \ge 2$) is $\{-w_A p_2, +w_A p_2\}$.
+Hence the eigenvalues of~\eqref{eq:sec2-slack} on $\phi$ are $0$, and on $\chi$ (in units of $w_A p_2$) are
+\[
+\tau_{\mathrm{eff}} + \left(1 - \frac{\tau_{\mathrm{eff}}}{d_2}\right) = 1 + \frac{d_2 - 1}{d_2}\tau_{\mathrm{eff}} > 0, \qquad
+\tau_{\mathrm{eff}} - \left(1 - \frac{\tau_{\mathrm{eff}}}{d_2}\right) = \frac{d_2 + 1}{d_2}\tau_{\mathrm{eff}} - 1.
+\]
+Consequently, $L^*(\tau_{\mathrm{eff}}) \succeq Q$ if and only if $\tau_{\mathrm{eff}} \ge \frac{d_2}{d_2+1}$.
+
+\medskip\noindent(iii) Computing the four diagonal traces directly gives
+\begin{align*}
+\Tr(L^*_{AA,1}) &= \frac{d_1}{d_1 + 1}\bigl(2 d_1 d_2 + 2 d_1^2 d_2\bigr) w_A p_1 \;=\; \frac{2 d_1 p_1}{p_1 + p_2}\, U, \\
+\Tr(L^*_{BB,2}) &= \frac{d_2 + 1}{d_2 + 2}(2 + d_2)(d_2^2 - 1) w_B p_2 \;=\; (d_2 + 1) V, \\
+\Tr\bigl(L^*_{BB,1}(\tau_{\mathrm{eff}})\bigr) &= \frac{w_B p_1 d_1 (d_2^2 - 1)}{\tau_{\mathrm{eff}}} \;=\; \frac{\tau}{\tau_{\mathrm{eff}}} C_{\mathrm{cross}}, \\
+\Tr\bigl(L^*_{AA,2}(\tau_{\mathrm{eff}})\bigr) &= \left(1 - \frac{\tau_{\mathrm{eff}}}{d_2} + \tau_{\mathrm{eff}} d_2\right)(2 d_1 d_2 w_A p_2) \;=\; \frac{2 p_2}{p_1 + p_2}\, U + \frac{\tau_{\mathrm{eff}}}{\tau} C_{\mathrm{cross}}.
+\end{align*}
+Now substitute $\tau_{\mathrm{eff}} = \max\bigl(\tau, \frac{d_2}{d_2+1}\bigr) \ge \frac{d_2}{d_2+1}$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item If $\tau \ge \frac{d_2}{d_2+1}$, then $\tau_{\mathrm{eff}} = \tau$, so $\frac{\tau}{\tau_{\mathrm{eff}}} C_{\mathrm{cross}} + \frac{\tau_{\mathrm{eff}}}{\tau} C_{\mathrm{cross}} = 2 C_{\mathrm{cross}}$ and $\Tr(L^*(\tau)) = \frac{2(d_1 p_1 + p_2)}{p_1+p_2} U + (d_2+1)V + 2 C_{\mathrm{cross}} = \Tr(D(0) Q)$.
+\item If $0 < \tau < \frac{d_2}{d_2+1}$, then $\tau_{\mathrm{eff}} = \frac{d_2}{d_2+1}$, so $\Tr(L^*_{BB,1}) = \frac{d_2+1}{d_2} w_B p_1 d_1 (d_2^2 - 1) = \frac{d_1(d_2+1)p_1}{d_2 p_2} V$ and $\Tr(L^*_{AA,2}) = \bigl(1 - \frac{1}{d_2+1} + \frac{d_2^2}{d_2+1}\bigr)(2 d_1 d_2 w_A p_2) = d_2 (2 d_1 d_2 w_A p_2) = \frac{2 d_2 p_2}{p_1+p_2} U$.
+Using $d_1 p_1 + d_2 p_2 = 1$, summing all four traces gives
+\begin{align*}
+\Tr\bigl(L^*(\tfrac{d_2}{d_2+1})\bigr)
+&= \frac{2(d_1 p_1 + d_2 p_2)}{p_1 + p_2}\, U + (d_2 + 1)\left(1 + \frac{d_1 p_1}{d_2 p_2}\right) V \\
+&= \frac{2}{p_1 + p_2}\, U + \frac{d_2 + 1}{d_2 p_2}\, V \;=\; \Tr\bigl(D(\lambda^*) Q\bigr).
+\end{align*}
+\end{itemize}
+Combining Propositions~\ref{prop:dual} and~\ref{prop:primal} with weak/strong duality~\eqref{eq:nh-primal}--\eqref{eq:nh-dual} completes the proofs of Theorem~\ref{thm:exactNH}(a) and~(b).
+\end{proof}
+
+\subsection{Step 3: Exact Analytic \texorpdfstring{$\CMI > \CNH$}{C\_MI > C\_NH} Separation (Proof of Part (c))}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exactNH}(c)]
+Fix $d_1 \ge 1$, $d_2 \ge 2$, and any $U, V > 0$.
+As $p_2 \to 0^+$, $\tau = \Theta(1/p_2) \to \infty \ge \frac{d_2}{d_2+1}$, so by Theorem~\ref{thm:twoblock}(b) and Theorem~\ref{thm:exactNH}(a), setting $t := \sqrt{\frac{2d_1 U}{(d_2+1)V}} > 0$ and $\sigma := \sqrt{\frac{d_2 - 1}{d_2}} \in [\frac{1}{\sqrt{2}}, 1)$,
+\[
+\lim_{p_2 \to 0^+} \frac{\CMI\bigl(\rho(p_1,p_2), W_{U,V}\bigr)}{\CNH\bigl(\rho(p_1,p_2), W_{U,V}\bigr)}
+\;=\; \frac{(t + 1)^2}{t^2 + 2\sigma t + 1}
+\;=\; 1 + \frac{2(1 - \sigma)}{t + t^{-1} + 2\sigma}.
+\]
+Because $1 - \sigma > 0$ and $t + t^{-1} \ge 2$ with equality if and only if $t = 1$ (i.e.\ $2d_1 U = (d_2 + 1)V$), this ratio is uniquely maximized over all $U, V > 0$ at $t = 1$, attaining
+\[
+\frac{2}{1 + \sigma} \;=\; \frac{2}{1 + \sqrt{(d_2 - 1)/d_2}} \;=\; 2 d_2\left(1 - \sqrt{\frac{d_2 - 1}{d_2}}\right) \;>\; 1,
+\]
+which proves~\eqref{eq:t4-sep}.
+Since $d_2 \mapsto \frac{d_2 - 1}{d_2} = 1 - \frac{1}{d_2}$ is strictly increasing for $d_2 \ge 2$, the ratio is strictly maximized at $d_2 = 2$ (possible in every dimension $d \ge 3$ by choosing $d_1 = d - 2 \ge 1$), giving $\frac{2}{1 + 1/\sqrt{2}} = 4 - 2\sqrt{2}$.
+The exact integer inequalities $(400000 - 117158)^2 < 8 \cdot 100000^2 < (400000 - 117157)^2$ certify~\eqref{eq:t4-maxsep}.
+
+Finally, for the explicit finite full-rank qutrit witness $d_1 = 1$, $d_2 = 2$, $p_1 = \frac{49}{50}$, $p_2 = \frac{1}{100}$ ($p_1 + 2p_2 = 1$), $U = 3$, $V = 2$, we compute $\tau^2 = \frac{1 \cdot 2 \cdot (49/50) \cdot (99/100) \cdot 2}{2 \cdot (1/10000) \cdot 3 \cdot 3} = 2156 > \frac{4}{9}$, so the square-root branch of~\eqref{eq:t4-formula} applies exactly and yields
+\[
+\CNH \;=\; 6 + 6 + 2\sqrt{\frac{98}{99}\cdot \frac{1}{2}\cdot 2 \cdot 3 \cdot 3 \cdot 2} \;=\; 12 + \frac{84}{\sqrt{99}}.
+\]
+Meanwhile, the lower bound in~\eqref{eq:t3-sandwich} gives $\CMI \ge \frac{(\sqrt{6} + \sqrt{6})^2}{1 + 1/98} = \frac{24}{99/98} = \frac{784}{33}$.
+To certify $\CMI/\CNH > \frac{1162}{1000} = 1.162$ in exact integer arithmetic, we clear positive denominators $33$ and $\sqrt{99}$:
+\[
+1000 \cdot 784 - 1162 \cdot 12 \cdot 33 = 323848 > 0, \qquad
+1162 \cdot 84 \cdot 33 = 3221064,
+\]
+and
+\[
+323848^2 \cdot 99 \;=\; 10{,}382{,}875{,}183{,}296 \;>\; 10{,}375{,}253{,}292{,}096 \;=\; 3221064^2.
+\]
+(Similarly, for the coarser threshold $\frac{116}{100}$, $100 \cdot 784 - 116 \cdot 12 \cdot 33 = 32464 > 0$, $116 \cdot 84 \cdot 33 = 321552$, and $32464^2 \cdot 99 = 104{,}337{,}218{,}304 > 103{,}395{,}688{,}704 = 321552^2$.)
+This rigorously proves $\CMI/\CNH > 1.162$.
+\end{proof}
+
+\section{Formal Verification and Exact Zero-Float Certification}
+
+To maximize auditability and eliminate algebraic or arithmetic slips, we accompany the analytic proofs above with two independent machine-checked artifacts in the public companion repository (\url{https://github.com/lluiseriksson/sharp-collective-quantum-enhancement-lean4}, release tag \texttt{v1.0.0}):
+
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Pure-\texttt{Init} Lean~4.36.0 Formalization (\texttt{lean/QuantumMetrology/}).}
+We formalize 29 theorems across five modules using zero external dependencies (no Mathlib), zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero \texttt{native\_decide}; every theorem depends strictly on \texttt{\{propext, Quot.sound\}} as verified by \texttt{lake build --wfail} and \texttt{AuditAxioms.lean}.
+Table~\ref{tab:leanmap} maps each Lean~4 theorem group to the exact manuscript statements it certifies.
+\item \textbf{Exact Zero-Float SymPy Matrix Certification (\texttt{scripts/verify\_zero\_float.py}).}
+A self-auditing Python/SymPy script certified to \texttt{AST=(0,0,0)} (zero floating-point literals, zero \texttt{float()}/\texttt{evalf} calls, zero numerical libraries) independently certifies in exact rational and algebraic arithmetic via pivoted exact Hermitian $LDL^\dagger$ factorization:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item direct matrix inversion of $\JSLD$, exact $Z(X)$, spectral stability gaps across 8 rational qudit spectra ($d=2,\dots,5$), and exact dual SDP positivity of $D$ at $\Id_d/d$ ($d=2,3$);
+\item exact completeness and Hermitian PSD of $F(M_{\mathrm{EP}}(\rho)) - \frac{1}{2d-1}\JSLD(\rho)$ for $d = 2, 3, 4$;
+\item exact completeness and block-diagonal Fisher matrix of the 14-outcome achievability POVM $M_w$ (using the 3-MUB $2$-design on $V_2 = \C^2$) and exact full-rank weighted refutations for $d = 3, 4, 5$;
+\item exact primal--dual SDP feasibility ($L^* - Q \succeq 0$, $D \succeq 0$, zero duality gap) across \emph{both} phases: four above-threshold / boundary cases for $(d_1,d_2) \in \{(1,2), (2,2), (1,3)\}$ (including exact boundary $\tau = 2/3$ with $\CNH = 30$) and two sub-threshold cases: $(d_1,d_2)=(1,2)$, $p_1 = 3/5$, $p_2 = 1/5$, $U = 25$, $V = 1$ ($\tau = 2/5 < 2/3$, $\lambda^* = 16/25$, $\Tr(D(0)Q) = 68 < 70 = \CNH$, strict excess $+2$) and $(d_1,d_2)=(1,3)$, $p_1 = 7/10$, $p_2 = 1/10$, $U = 42$, $V = 1$ ($\tau = 1/2 < 3/4$, $\lambda^* = 5/9$, $\Tr(D(0)Q) = 116 < 355/3 = \CNH$, strict excess $+7/3$);
+\item exact integer identities for both the $> 1.162$ and $> 1.16$ finite qutrit separation certificates.
+\end{itemize}
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.9cm}@{}}
+\toprule
+\textbf{Lean~4.36.0 Theorem(s)} & \textbf{Manuscript Ref.} & \textbf{Formally Certified Mathematical Content} \\
+\midrule
+\texttt{lagrange\_\allowbreak identity}, \texttt{theorem1\_\allowbreak spectral\_\allowbreak stability\_\allowbreak identity}, \texttt{theorem1\_\allowbreak conjecture1\_\allowbreak sharp} & Thm.~\ref{thm:conj1}, \eqref{eq:t1-stab}--\eqref{eq:t1-ratio} & General finite-list Lagrange identity, all-$d$ spectral stability nonnegativity, and uniform-spectrum iff characterization (with non-vacuous witnesses) \\
+\texttt{theorem2\_\allowbreak povm\_\allowbreak completeness\_\allowbreak weight}, \texttt{theorem2\_\allowbreak povm\_\allowbreak outcome\_\allowbreak count}, \texttt{theorem2\_\allowbreak loewner\_\allowbreak coherence\_\allowbreak ge}, \texttt{theorem2\_\allowbreak beats\_\allowbreak full\_\allowbreak param\_\allowbreak count}, \texttt{theorem2\_\allowbreak sharpness\_\allowbreak two\_\allowbreak block} & Thm.~\ref{thm:universal}, \eqref{eq:t2-loewner}--\eqref{eq:t2-bound} & $M_{\mathrm{EP}}$ completeness $1+2(d-1)=2d-1$, outcome count $d(2d-1)$, pointwise coherence Loewner inequality, $2d-1 < d^2-1$ ($d \ge 3$), and $2(d-2)+3 = 2d-1$ \\
+\texttt{cauchy\_\allowbreak schwarz\_\allowbreak two\_\allowbreak block}, \texttt{theorem3\_\allowbreak tradeoff\_\allowbreak core\_\allowbreak le}, \texttt{theorem3\_\allowbreak cs\_\allowbreak two\_\allowbreak term}, \texttt{theorem3\_\allowbreak refutation\_\allowbreak MI\_\allowbreak all\_\allowbreak d}, \texttt{theorem3\_\allowbreak refutation\_\allowbreak NH\_\allowbreak all\_\allowbreak d}, \texttt{theorem3\_\allowbreak NH\_\allowbreak linear\_\allowbreak growth\_\allowbreak identity} & Thm.~\ref{thm:twoblock}, \eqref{eq:t3-tradeoff}, \eqref{eq:t3-refute} & Cleared-denominator two-block Cauchy--Schwarz, finite-$\epsilon$ trade-off core identity, and all-$d \ge 3$ refutations $d+1 > 3$ and $\lambda_{\max}(d) > \max(3, d-\frac{1}{2})$ \\
+\texttt{theorem4\_\allowbreak primal\_\allowbreak AA1\_\allowbreak trace}, \texttt{theorem4\_\allowbreak primal\_\allowbreak BB2\_\allowbreak trace}, \texttt{theorem4\_\allowbreak dual\_\allowbreak BB\_\allowbreak casimir\_\allowbreak trace}, \texttt{theorem4\_\allowbreak sharp\_\allowbreak phase\_\allowbreak boundary}, \texttt{theorem4\_\allowbreak subthreshold\_\allowbreak excess\_\allowbreak pos}, \texttt{theorem4\_\allowbreak subthreshold\_\allowbreak AA2\_\allowbreak trace} & Thm.~\ref{thm:exactNH}(a)--(b), Props.~\ref{prop:dual}--\ref{prop:primal} & All-$d_1,d_2$ Sector~1/2 primal--dual trace identities, exact phase-boundary iff $\tau \ge d_2/(d_2+1)$, strict sub-threshold excess, and frozen-$\tau_{\mathrm{eff}}$ trace identity \\
+\texttt{theorem4\_\allowbreak balanced\_\allowbreak ratio\_\allowbreak optimal}, \texttt{theorem4\_\allowbreak d2\_\allowbreak optimality\_\allowbreak and\_\allowbreak strict\_\allowbreak gap}, \texttt{theorem4\_\allowbreak asymptotic\_\allowbreak separation\_\allowbreak brackets}, \texttt{theorem4\_\allowbreak finite\_\allowbreak qutrit\_\allowbreak separation\_\allowbreak gt\_\allowbreak 1162}, \texttt{theorem4\_\allowbreak finite\_\allowbreak qutrit\_\allowbreak 116\_\allowbreak exact\_\allowbreak digits}, \texttt{theorem4\_\allowbreak finite\_\allowbreak qutrit\_\allowbreak witness\_\allowbreak in\_\allowbreak regime} & Thm.~\ref{thm:exactNH}(c), \eqref{eq:t4-sep}--\eqref{eq:t4-maxsep} & Optimality of balanced $2d_1 U = (d_2+1)V$ and $d_2 = 2$, exact brackets on $4-2\sqrt{2}$, $\tau^2 = 2156 > 4/9$, and exact integer certificates for $\CMI/\CNH > 1.162$ and $> 1.16$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact correspondence between the 29 pure-\texttt{Init} Lean~4.36.0 theorems and the results in this paper.}
+\label{tab:leanmap}
+\end{table}
+
+We delineate the verification scope explicitly: the finite-dimensional operator-theoretic steps (Haar twirling in Lemma~\ref{lem:twirl}, Schur complements, and SDP strong duality) are proved analytically in Sections~2--6 and independently verified at concrete dimensions in exact matrix arithmetic by the zero-float SymPy suite, whereas the Lean~4 library formally certifies the universal all-$d$ algebraic, combinatorial, and finite-witness inequality cores summarized in Table~\ref{tab:leanmap}.
+
+\section{Discussion and Open Directions}
+
+Our results reveal a sharp structural dichotomy between unweighted and weighted collective enhancement in quantum metrology.
+In full unweighted tomography ($W = \Id_{d^2-1}$), Theorem~\ref{thm:conj1} shows that the maximally mixed state $\rho_m = \Id_d/d$ is the unique full-rank maximizer attaining the sharp collective enhancement $d+1$.
+Once non-uniform positive-definite weights $W \succ 0$ are permitted, however, $\rho_m$-dominance breaks down dramatically in every dimension $d \ge 3$ (Theorem~\ref{thm:twoblock}(c)), with nearly rank-deficient states outperforming $\rho_m$ by a factor growing linearly and unboundedly in $d$ while still saturating $\CMI/\CH \to d+1$ even for arbitrarily pure states.
+At the same time, Theorem~\ref{thm:universal} proves that single-copy estimation can never lag behind even the SLD bound by more than a factor of $2d-1$ regardless of state, model, or weight matrix, and that this universal constant $2d-1$ is sharp.
+Moreover, Theorem~\ref{thm:exactNH} solves the Nagaoka--Hayashi SDP completely across both phases of the two-block family, establishing an exact second-order phase transition at $\tau = d_2/(d_2+1)$ and a universal analytic separation $\CMI/\CNH \to 4 - 2\sqrt{2} \approx 1.17157$ in every dimension $d \ge 3$.
+
+Two natural open questions arise directly from this work:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Weighted Holevo Ceiling ($d+1$ vs.\ $2d-1$).}
+Theorem~\ref{thm:universal} proves $\CMI(\rho,W)/\CH(\rho,W) \le 2d - 1$ for all $W \succ 0$, while both full unweighted tomography (Theorem~\ref{thm:conj1}) and every two-block partition in the $p_2 \to 0^+$ limit (Theorem~\ref{thm:twoblock}(b)(ii)) attain at most $\CMI/\CH \le d + 1$.
+Does $\CMI(\rho,W)/\CH(\rho,W) \le d + 1$ hold universally for \emph{all} models, full-rank states $\rho > 0$, and weights $W \succ 0$, or does there exist a multi-block weighted model strictly exceeding $d+1$?
+\item \textbf{Maximum Possible $\CMI/\CNH$ Ratio.}
+Theorem~\ref{thm:exactNH}(c) establishes $\sup \CMI/\CNH \ge 4 - 2\sqrt{2} \approx 1.17157$ in every dimension $d \ge 3$.
+Determining whether $4 - 2\sqrt{2}$ can be surpassed by non-block-covariant models or larger $d$ (or whether $\CMI/\CNH$ admits a universal dimension-independent upper bound) remains an open problem of direct relevance to quantum sensor networks.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was prepared with AI-assisted symbolic computation, Lean~4 formalization, and manuscript drafting tools under the author's direction; all mathematical proofs, exact zero-float SymPy certificates, and Lean~4.36.0 machine-checked proofs were independently audited and verified.
+
+\begin{thebibliography}{99}
+
+\bibitem{Albarelli2020}
+F.~Albarelli, M.~Barbieri, M.~G.~Genoni, and I.~Gianani,
+``A perspective on multiparameter quantum metrology: From theoretical tools to applications in quantum imaging,''
+\textit{Phys.\ Lett.\ A} \textbf{384}, 126311 (2020).
+
+\bibitem{Conlon2021}
+L.~O.~Conlon, J.~Suzuki, P.~K.~Lam, and S.~M.~Assad,
+``Efficient computation of the Nagaoka--Hayashi bound for multiparameter estimation with separable measurements,''
+\textit{npj Quantum Inf.} \textbf{7}, 110 (2021).
+
+\bibitem{Das2025}
+A.~Das, L.~O.~Conlon, J.~Suzuki, S.~K.~Yung, P.~K.~Lam, and S.~M.~Assad,
+``Holevo Cram\'er--Rao bound: How close can we get without entangling measurements?''
+\textit{Quantum} \textbf{9}, 1867 (2025), arXiv:2405.09622.
+
+\bibitem{Demkowicz2020}
+R.~Demkowicz-Dobrza\'nski, W.~G\'orecki, and M.~Gu\c{t}\u{a},
+``Multi-parameter estimation beyond quantum Fisher information,''
+\textit{J.\ Phys.\ A: Math.\ Theor.} \textbf{53}, 363001 (2020).
+
+\bibitem{GillMassar2000}
+R.~D.~Gill and S.~Massar,
+``State estimation for large ensembles,''
+\textit{Phys.\ Rev.\ A} \textbf{61}, 042312 (2000).
+
+\bibitem{Hayashi2005}
+M.~Hayashi,
+``A linear programming approach to attainable Cram\'er--Rao type bounds,''
+in \textit{Asymptotic Theory of Quantum Statistical Inference: Selected Papers}, ed.\ M.~Hayashi (World Scientific, Singapore, 2005), pp.~150--161.
+
+\bibitem{HayashiOuyang2023}
+M.~Hayashi and Y.~Ouyang,
+``Tight Cram\'er--Rao type bounds for multiparameter quantum metrology through conic programming,''
+\textit{Quantum} \textbf{7}, 1094 (2023).
+
+\bibitem{Helstrom1976}
+C.~W.~Helstrom,
+\textit{Quantum Detection and Estimation Theory}
+(Academic Press, New York, 1976).
+
+\bibitem{Holevo1982}
+A.~S.~Holevo,
+\textit{Probabilistic and Statistical Aspects of Quantum Theory}
+(North-Holland, Amsterdam, 1982).
+
+\bibitem{KahnGuta2009}
+J.~Kahn and M.~Gu\c{t}\u{a},
+``Local asymptotic normality for finite dimensional quantum systems,''
+\textit{Commun.\ Math.\ Phys.} \textbf{289}, 597--652 (2009).
+
+\bibitem{Nagaoka1989}
+H.~Nagaoka,
+``A new approach to Cram\'er--Rao bounds for quantum state estimation,''
+\textit{IEICE Technical Report} IT89-42 (1989); reprinted in \textit{Asymptotic Theory of Quantum Statistical Inference}, ed.\ M.~Hayashi (World Scientific, 2005), pp.~100--112.
+
+\bibitem{Ragy2016}
+S.~Ragy, M.~Jarzyna, and R.~Demkowicz-Dobrza\'nski,
+``Compatibility in multiparameter quantum metrology,''
+\textit{Phys.\ Rev.\ A} \textbf{94}, 052108 (2016).
+
+\bibitem{Renes2004}
+J.~M.~Renes, R.~Blume-Kohout, A.~J.~Scott, and C.~M.~Caves,
+``Symmetric informationally complete quantum measurements,''
+\textit{J.\ Math.\ Phys.} \textbf{45}, 2171--2180 (2004).
+
+\bibitem{RoyScott2009}
+A.~Roy and A.~J.~Scott,
+``Unitary designs and codes,''
+\textit{Des.\ Codes Cryptogr.} \textbf{53}, 13--31 (2009).
+
+\bibitem{Scott2006}
+A.~J.~Scott,
+``Tight informationally complete quantum measurements,''
+\textit{J.\ Phys.\ A: Math.\ Gen.} \textbf{39}, 13507--13530 (2006).
+
+\bibitem{SeymourZaslavsky1984}
+P.~D.~Seymour and T.~Zaslavsky,
+``Averaging sets: A generalization of mean values and spherical designs,''
+\textit{Adv.\ Math.} \textbf{52}, 213--240 (1984).
+
+\bibitem{Yamagata2013}
+K.~Yamagata, A.~Fujiwara, and R.~D.~Gill,
+``Quantum local asymptotic normality based on a new quantum likelihood ratio,''
+\textit{Ann.\ Stat.} \textbf{41}, 2197--2217 (2013).
+
+\bibitem{YamagataIkeura2026}
+K.~Yamagata and W.~Ikeura,
+``Efficient numerical measurement design and certified risk bounds for multiparameter quantum estimation,''
+arXiv:2611.19814 (2026).
+
+\bibitem{Yang2019}
+Y.~Yang, G.~Chiribella, and M.~Hayashi,
+``Attaining the ultimate precision limit in quantum state estimation,''
+\textit{Commun.\ Math.\ Phys.} \textbf{368}, 223--293 (2019).
+
+\bibitem{ZhuEnglert2011}
+H.~Zhu and B.-G.~Englert,
+``Quantum state tomography with fully symmetric measurements and product measurements,''
+\textit{Phys.\ Rev.\ A} \textbf{84}, 022327 (2011).
+
+\end{thebibliography}
+
+\end{document}

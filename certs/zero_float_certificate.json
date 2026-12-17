@@ -1,0 +1,285 @@
+{
+  "ast_zero_float_audit": [
+    0,
+    0,
+    0
+  ],
+  "theorem_1": {
+    "states_verified": [
+      {
+        "d": 2,
+        "probs": [
+          "1/2",
+          "1/2"
+        ],
+        "C_H": "3/2",
+        "C_2design_ub": "9/2",
+        "stability_gap": "0",
+        "uniform": true
+      },
+      {
+        "d": 2,
+        "probs": [
+          "3/4",
+          "1/4"
+        ],
+        "C_H": "15/8",
+        "C_2design_ub": "35/8",
+        "stability_gap": "5/4",
+        "uniform": false
+      },
+      {
+        "d": 3,
+        "probs": [
+          "1/3",
+          "1/3",
+          "1/3"
+        ],
+        "C_H": "8/3",
+        "C_2design_ub": "32/3",
+        "stability_gap": "0",
+        "uniform": true
+      },
+      {
+        "d": 3,
+        "probs": [
+          "1/2",
+          "1/3",
+          "1/6"
+        ],
+        "C_H": "59/18",
+        "C_2design_ub": "191/18",
+        "stability_gap": "5/2",
+        "uniform": false
+      },
+      {
+        "d": 3,
+        "probs": [
+          "7/10",
+          "1/5",
+          "1/10"
+        ],
+        "C_H": "183/50",
+        "C_2design_ub": "523/50",
+        "stability_gap": "209/50",
+        "uniform": false
+      },
+      {
+        "d": 4,
+        "probs": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "C_H": "15/4",
+        "C_2design_ub": "75/4",
+        "stability_gap": "0",
+        "uniform": true
+      },
+      {
+        "d": 4,
+        "probs": [
+          "1/2",
+          "1/4",
+          "3/20",
+          "1/10"
+        ],
+        "C_H": "991/200",
+        "C_2design_ub": "3731/200",
+        "stability_gap": "153/25",
+        "uniform": false
+      },
+      {
+        "d": 5,
+        "probs": [
+          "2/5",
+          "1/5",
+          "1/5",
+          "1/10",
+          "1/10"
+        ],
+        "C_H": "307/50",
+        "C_2design_ub": "1437/50",
+        "stability_gap": "81/10",
+        "uniform": false
+      }
+    ],
+    "maximally_mixed_dual_sdp": [
+      {
+        "d": 2,
+        "dual_psd": true,
+        "rank": 2,
+        "C_NH_exact": "9/2"
+      },
+      {
+        "d": 3,
+        "dual_psd": true,
+        "rank": 9,
+        "C_NH_exact": "32/3"
+      }
+    ]
+  },
+  "theorem_2": {
+    "loewner_checks": [
+      {
+        "d": 2,
+        "outcomes": 6,
+        "probs": [
+          "3/5",
+          "2/5"
+        ],
+        "loewner_diff_psd": true,
+        "loewner_diff_rank": 0
+      },
+      {
+        "d": 3,
+        "outcomes": 15,
+        "probs": [
+          "1/2",
+          "1/3",
+          "1/6"
+        ],
+        "loewner_diff_psd": true,
+        "loewner_diff_rank": 2
+      },
+      {
+        "d": 4,
+        "outcomes": 28,
+        "probs": [
+          "2/5",
+          "3/10",
+          "1/5",
+          "1/10"
+        ],
+        "loewner_diff_psd": true,
+        "loewner_diff_rank": 3
+      }
+    ]
+  },
+  "theorem_4_and_3": {
+    "achievability_povm_M_w_exact_check": true,
+    "subthreshold_primal_dual_sdp_cases": [
+      {
+        "case": "subthreshold_qutrit_1_2",
+        "d1": 1,
+        "d2": 2,
+        "tau": "2/5",
+        "threshold": "2/3",
+        "lambda_star": "16/25",
+        "Tr_D0_Q": "68",
+        "C_NH_exact": "70",
+        "strict_excess": "2",
+        "primal_psd": true,
+        "dual_psd": true,
+        "duality_gap": "0"
+      },
+      {
+        "case": "subthreshold_ququart_1_3",
+        "d1": 1,
+        "d2": 3,
+        "tau": "1/2",
+        "threshold": "3/4",
+        "lambda_star": "5/9",
+        "Tr_D0_Q": "116",
+        "C_NH_exact": "355/3",
+        "strict_excess": "7/3",
+        "primal_psd": true,
+        "dual_psd": true,
+        "duality_gap": "0"
+      }
+    ],
+    "primal_dual_sdp_cases": [
+      {
+        "case": "interior_qutrit_1_2",
+        "d1": 1,
+        "d2": 2,
+        "p1": "3/5",
+        "p2": "1/5",
+        "U": "1",
+        "V": "1",
+        "tau": "2",
+        "threshold": "2/3",
+        "C_NH_exact": "8",
+        "primal_psd": true,
+        "primal_slack_rank": 13,
+        "dual_psd": true,
+        "dual_rank": 8,
+        "duality_gap": "0"
+      },
+      {
+        "case": "boundary_qutrit_1_2",
+        "d1": 1,
+        "d2": 2,
+        "p1": "3/5",
+        "p2": "1/5",
+        "U": "9",
+        "V": "1",
+        "tau": "2/3",
+        "threshold": "2/3",
+        "C_NH_exact": "30",
+        "primal_psd": true,
+        "primal_slack_rank": 12,
+        "dual_psd": true,
+        "dual_rank": 8,
+        "duality_gap": "0"
+      },
+      {
+        "case": "interior_ququart_2_2",
+        "d1": 2,
+        "d2": 2,
+        "p1": "2/5",
+        "p2": "1/10",
+        "U": "5",
+        "V": "6",
+        "tau": "4",
+        "threshold": "2/3",
+        "C_NH_exact": "60",
+        "primal_psd": true,
+        "primal_slack_rank": 30,
+        "dual_psd": true,
+        "dual_rank": 14,
+        "duality_gap": "0"
+      },
+      {
+        "case": "interior_ququart_1_3",
+        "d1": 1,
+        "d2": 3,
+        "p1": "7/10",
+        "p2": "1/10",
+        "U": "3",
+        "V": "14",
+        "tau": "7",
+        "threshold": "3/4",
+        "C_NH_exact": "90",
+        "primal_psd": true,
+        "primal_slack_rank": 35,
+        "dual_psd": true,
+        "dual_rank": 21,
+        "duality_gap": "0"
+      }
+    ],
+    "finite_qutrit_C_MI_gt_116pct_C_NH": true,
+    "asymptotic_gap_4_minus_2sqrt2_in_bounds": true,
+    "weighted_refutation_full_rank_d3_4_5": [
+      {
+        "d": 3,
+        "rho_m_ratio_lt_3.1": true,
+        "rho_eps_NH_strictly_exceeds_rho_m": true,
+        "rho_eps_MI_gt_d_plus_0.9": true
+      },
+      {
+        "d": 4,
+        "rho_m_ratio_lt_3.1": true,
+        "rho_eps_NH_strictly_exceeds_rho_m": true,
+        "rho_eps_MI_gt_d_plus_0.9": true
+      },
+      {
+        "d": 5,
+        "rho_m_ratio_lt_3.1": true,
+        "rho_eps_NH_strictly_exceeds_rho_m": true,
+        "rho_eps_MI_gt_d_plus_0.9": true
+      }
+    ]
+  }
+}
